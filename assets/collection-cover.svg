@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title description">
+<title id="title">Selected work, Samuele Giovanni Lana</title>
+<desc id="description">Editorial portfolio cover with a typographic grid and blue accents.</desc>
+<rect width="1200" height="510" fill="#F5F4F0"/>
+<g fill="none" stroke="#D8D7D1" stroke-width="1"><path d="M56 74H1144M56 405H1144M56 454H1144"/><path d="M784 74V405"/></g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#171717">
+<text x="56" y="51" font-size="15" font-weight="700" letter-spacing="3">SAMUELE GIOVANNI LANA</text>
+<text x="1144" y="51" text-anchor="end" font-size="15" letter-spacing="2">PORTFOLIO / 2026</text>
+<text x="51" y="200" font-size="116" font-weight="700" letter-spacing="-8">SELECTED</text>
+<text x="51" y="323" font-size="116" font-weight="700" letter-spacing="-8">WORK.</text>
+<text x="56" y="372" font-size="20" letter-spacing=".4">Design &amp; software engineering</text>
+<text x="815" y="108" font-size="14" font-weight="700" letter-spacing="2" fill="#2157E5">01—05 / PROJECTS</text>
+<g font-size="20" font-weight="500"><text x="815" y="161">01  Photography</text><text x="815" y="207">02  Real estate platform</text><text x="815" y="253">03  Luxury property design</text><text x="815" y="299">04  Booking system</text><text x="815" y="345">05  CRM workspace</text></g>
+<text x="56" y="438" font-size="14" letter-spacing="1.5">EDITORIAL DESIGN / PRODUCT UX / FULL-STACK PROTOTYPES</text>
+<text x="1144" y="438" font-size="14" text-anchor="end">01 / COLLECTION</text>
+<text x="56" y="484" font-size="13" fill="#62625E">Anonymized case studies · original project materials withheld.</text>
+</g>
+<rect x="1140" y="81" width="4" height="29" fill="#2157E5"/>
+</svg>
