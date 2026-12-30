@@ -1,57 +1,17 @@
-![Selected work — Samuele Giovanni Lana](assets/collection-cover.svg)
+# Samuele Giovanni Lana — Selected work
 
-# Samuele Giovanni Lana
-### Selected work · Design & software engineering
+Original frontends from my selected web projects, published as portfolio previews. The public-facing designs, layouts, navigation and visual content have been retained from the original project files, except for necessary privacy and safety adjustments.
 
-A selection of web projects and product prototypes at the intersection of editorial design, user experience and full-stack engineering.
-
-| No. | Project | Focus |
+| Project | Original frontend | Documentation |
 | --- | --- | --- |
-| 01 | [Photography portfolio](https://github.com/usersamuel123/photography-portfolio-case-study) | Visual storytelling, galleries and content-management concept |
-| 02 | [Real estate platform](https://github.com/usersamuel123/real-estate-platform-case-study) | Multi-page product UX, property discovery and administration |
-| 03 | [Luxury property design](https://github.com/usersamuel123/luxury-property-design-case-study) | Premium editorial website, property exploration and valuation flow |
-| 04 | [Salon appointment system](https://github.com/usersamuel123/salon-booking-case-study) | Booking journeys and full-stack scheduling prototype |
-| 05 | [CRM workspace](https://github.com/usersamuel123/crm-workspace-case-study) | Business application workflows, data interfaces and API architecture |
+| 01. **Fabio Danese** — Photography portfolio | [Open site](https://usersamuel123.github.io/photography-portfolio-case-study/) | [Repository](https://github.com/usersamuel123/photography-portfolio-case-study) |
+| 02. **Tirabora** — Real estate ecosystem | [Open site](https://usersamuel123.github.io/real-estate-platform-case-study/) | [Repository](https://github.com/usersamuel123/real-estate-platform-case-study) |
+| 03. **Paradisi Immobiliare** — Editorial real estate website | [Open site](https://usersamuel123.github.io/luxury-property-design-case-study/) | [Repository](https://github.com/usersamuel123/luxury-property-design-case-study) |
+| 04. **Claudio Hair Style** — Salon website & bookings | [Open site](https://usersamuel123.github.io/salon-booking-case-study/) | [Repository](https://github.com/usersamuel123/salon-booking-case-study) |
+| 05. **LevarisUp CRM** — Business application | Original frontend preparation in progress | [Repository](https://github.com/usersamuel123/crm-workspace-case-study) |
 
-## About this collection
+## Confidentiality and scope
 
-The projects were selected for their complementary strengths: visual design, product structure, workflow implementation and application architecture. They are presented as **anonymized portfolio case studies**, not as claims of production deployment or measured commercial outcomes.
+These are portfolio prototypes, not official operating websites or claims of production deployment. Source frontends are intentionally public with authorization. Private backends, credentials, actual records and confidential materials are not published; forms, payment flows and real customer contacts are disabled or simulated where applicable. Some original public image and font references are retained, so their availability depends on their original providers. The case studies document what the original interfaces contain and what is not operational in the preview.
 
-The public repository materials do not include the original source code, client branding, photographs, customer or prospect data, authentication information or operational integrations. Illustrative visual reconstructions are newly prepared with fictional content and are explicitly marked as such; they are not original screenshots.
-
-**Profile:** [LinkedIn](https://www.linkedin.com/in/samuele-giovanni-lana-752699366/) · [GitHub](https://github.com/usersamuel123)
-
-## Visual collection
-
-Each preview is a newly produced, anonymized illustrative reconstruction, not an original screenshot. Open the full case study for the second visual, detailed rationale and technical scope.
-
-### 01 / Photography portfolio
-
-[![Photography portfolio — illustrative reconstruction](https://raw.githubusercontent.com/usersamuel123/photography-portfolio-case-study/main/docs/visuals/01-public-experience.svg)](https://github.com/usersamuel123/photography-portfolio-case-study)
-
-[Read the case study →](https://github.com/usersamuel123/photography-portfolio-case-study)
-
-### 02 / Real estate platform
-
-[![Real estate platform — illustrative reconstruction](assets/property-discovery.svg)](https://github.com/usersamuel123/real-estate-platform-case-study)
-
-[Read the case study →](https://github.com/usersamuel123/real-estate-platform-case-study)
-
-### 03 / Luxury property design
-
-[![Luxury property design — illustrative reconstruction](https://raw.githubusercontent.com/usersamuel123/luxury-property-design-case-study/main/assets/editorial-discovery.svg)](https://github.com/usersamuel123/luxury-property-design-case-study)
-
-[Read the case study →](https://github.com/usersamuel123/luxury-property-design-case-study)
-
-### 04 / Salon appointment system
-
-[![Salon appointment system — illustrative reconstruction](https://raw.githubusercontent.com/usersamuel123/salon-booking-case-study/main/assets/booking-preview.svg)](https://github.com/usersamuel123/salon-booking-case-study)
-
-[Read the case study →](https://github.com/usersamuel123/salon-booking-case-study)
-
-### 05 / CRM workspace
-
-[![CRM workspace — illustrative reconstruction](https://raw.githubusercontent.com/usersamuel123/crm-workspace-case-study/main/assets/overview-illustration.svg)](https://github.com/usersamuel123/crm-workspace-case-study)
-
-[Read the case study →](https://github.com/usersamuel123/crm-workspace-case-study)
-
+[LinkedIn](https://www.linkedin.com/in/samuele-giovanni-lana-752699366/) · [GitHub](https://github.com/usersamuel123)
