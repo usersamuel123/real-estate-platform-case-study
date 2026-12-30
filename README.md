@@ -1,5 +1,7 @@
 # Tirabora — Real estate platform
 
+**[Open the original frontend preview ↗](https://usersamuel123.github.io/real-estate-platform-case-study/)**
+
 **Selected work · UI/UX and frontend development**
 
 This repository contains the original Tirabora multi-page frontend prototype by Samuele Giovanni Lana, from the project titled **Tirabora** (not the separate Tirabora Immobiliare project). The public website uses the original page structure, visual layouts, styling, text and public-facing media references. It is not a recreated design or a substitute mockup.
@@ -60,3 +62,5 @@ The original HTML contains breakpoint-dependent layouts and interactive JavaScri
 - [Luxury property design](https://github.com/usersamuel123/luxury-property-design-case-study)
 - [Salon appointment system](https://github.com/usersamuel123/salon-booking-case-study)
 - [CRM workspace](https://github.com/usersamuel123/crm-workspace-case-study)
+
+[All original portfolio projects](https://github.com/usersamuel123/real-estate-platform-case-study/blob/main/PORTFOLIO.md)
