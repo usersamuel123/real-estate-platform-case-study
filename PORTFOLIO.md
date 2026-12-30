@@ -8,7 +8,9 @@ Original frontends from my selected web projects, published as portfolio preview
 | 02. **Tirabora** — Real estate ecosystem | [Open site](https://usersamuel123.github.io/real-estate-platform-case-study/) | [Repository](https://github.com/usersamuel123/real-estate-platform-case-study) |
 | 03. **Paradisi Immobiliare** — Editorial real estate website | [Open site](https://usersamuel123.github.io/luxury-property-design-case-study/) | [Repository](https://github.com/usersamuel123/luxury-property-design-case-study) |
 | 04. **Claudio Hair Style** — Salon website & bookings | [Open site](https://usersamuel123.github.io/salon-booking-case-study/) | [Repository](https://github.com/usersamuel123/salon-booking-case-study) |
-| 05. **LevarisUp CRM** — Business application | Original frontend preparation in progress | [Repository](https://github.com/usersamuel123/crm-workspace-case-study) |
+| 05. **LevarisUp CRM** — Business application | [Open site](https://usersamuel123.github.io/crm-workspace-case-study/) | [Repository](https://github.com/usersamuel123/crm-workspace-case-study) |
+
+**[Open the live portfolio directory](https://usersamuel123.github.io/real-estate-platform-case-study/portfolio.html)**
 
 ## Confidentiality and scope
 
