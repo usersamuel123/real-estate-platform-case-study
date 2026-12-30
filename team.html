@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Il Team | Tirabora Group</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>tailwind.config = { theme: { extend: { colors: { tirabora: { red: '#A82B2B', dark: '#1a1a1a' } }, fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] } } } }</script>
+</head>
+<body class="bg-white text-tirabora-dark">
+
+<nav class="p-6 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white/95 backdrop-blur z-50">
+    <a href="index.html" class="font-bold text-xl">TIRABORA <span class="font-serif italic text-tirabora-red">Team</span></a>
+    <a href="contatti.html" class="text-sm font-bold uppercase tracking-wider text-gray-500">Lavora con noi</a>
+</nav>
+
+<header class="py-20 px-6 text-center bg-gray-50">
+    <h1 class="text-5xl font-serif font-bold mb-4">Le persone dietro il brand.</h1>
+    <p class="text-xl text-gray-500 max-w-2xl mx-auto">Un team multidisciplinare di agenti, architetti e consulenti legali al tuo servizio.</p>
+</header>
+
+<section class="max-w-7xl mx-auto px-6 py-20">
+    <!-- Founders -->
+    <div class="mb-20">
+        <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-8">Board Direttivo</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="flex gap-6 items-center">
+                <img src="https://randomuser.me/api/portraits/men/1.jpg" class="w-32 h-32 rounded-full object-cover grayscale">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold">Cristiano Sain</h3>
+                    <p class="text-tirabora-red font-bold text-sm uppercase">Founder & CEO</p>
+                    <p class="text-gray-500 text-sm mt-2">Visionario imprenditore, guida il gruppo dal 1993.</p>
+                </div>
+            </div>
+            <!-- Add more partners here -->
+        </div>
+    </div>
+
+    <!-- Agents Grid -->
+    <div>
+        <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-8">Sales Team</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Agent 1 -->
+            <div class="group">
+                <div class="h-80 bg-gray-200 rounded-xl overflow-hidden mb-4 relative">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition">
+                        <div class="flex justify-center gap-4 text-white">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="font-bold text-lg">Giulia Bianchi</h3>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Senior Agent • Luxury</p>
+            </div>
+            
+            <!-- Agent 2 -->
+            <div class="group">
+                <div class="h-80 bg-gray-200 rounded-xl overflow-hidden mb-4 relative">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h3 class="font-bold text-lg">Marco Verdi</h3>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Responsabile Cantieri</p>
+            </div>
+
+            <!-- Agent 3 -->
+            <div class="group">
+                <div class="h-80 bg-gray-200 rounded-xl overflow-hidden mb-4 relative">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h3 class="font-bold text-lg">Elena Neri</h3>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Short Rent Manager</p>
+            </div>
+
+            <!-- Agent 4 -->
+            <div class="group">
+                <div class="h-80 bg-gray-200 rounded-xl overflow-hidden mb-4 relative">
+                    <img src="https://randomuser.me/api/portraits/men/86.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h3 class="font-bold text-lg">Luca Rossi</h3>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Commerciale</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Scheda Immobile IND-402 | Tirabora Industry</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: { colors: { brand: { dark: '#0f172a', primary: '#2563eb' } }, fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['Roboto Mono', 'monospace'] } }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-slate-800">
+
+<!-- NAV -->
+<nav class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-6 sticky top-0 z-50">
+    <a href="industriale.html" class="text-sm font-bold text-gray-500 hover:text-black flex items-center gap-2"><i class="fas fa-arrow-left"></i> Torna alla ricerca</a>
+    <div class="font-mono font-bold">RIF: IND-402</div>
+    <div class="flex gap-3">
+        <button class="border border-gray-300 px-3 py-1.5 rounded text-xs font-bold uppercase hover:bg-gray-50"><i class="fas fa-print mr-2"></i>Stampa</button>
+        <button class="bg-brand-primary text-white px-3 py-1.5 rounded text-xs font-bold uppercase hover:bg-blue-700"><i class="fas fa-download mr-2"></i>Brochure PDF</button>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<main class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        
+        <!-- LEFT: GALLERY & INFO -->
+        <div class="lg:col-span-2 space-y-8">
+            <h1 class="text-3xl font-bold text-brand-dark">Hub Logistico Zona Industriale</h1>
+            <div class="flex items-center gap-4 text-sm text-gray-500">
+                <span><i class="fas fa-map-marker-alt text-brand-primary mr-2"></i> Via dei Cosulich, Trieste</span>
+                <span>•</span>
+                <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs font-bold uppercase">Disponibile</span>
+            </div>
+
+            <!-- Main Image -->
+            <div class="h-[500px] bg-gray-200 rounded-lg overflow-hidden border border-gray-300">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Specs Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 border border-gray-200 rounded text-center">
+                    <div class="text-[10px] font-bold uppercase text-gray-400 mb-1">Superficie</div>
+                    <div class="text-xl font-mono font-bold">2.500 mq</div>
+                </div>
+                <div class="bg-white p-4 border border-gray-200 rounded text-center">
+                    <div class="text-[10px] font-bold uppercase text-gray-400 mb-1">Altezza S.T.</div>
+                    <div class="text-xl font-mono font-bold">10.5 m</div>
+                </div>
+                <div class="bg-white p-4 border border-gray-200 rounded text-center">
+                    <div class="text-[10px] font-bold uppercase text-gray-400 mb-1">Ribalte</div>
+                    <div class="text-xl font-mono font-bold text-brand-primary">4</div>
+                </div>
+                <div class="bg-white p-4 border border-gray-200 rounded text-center">
+                    <div class="text-[10px] font-bold uppercase text-gray-400 mb-1">Piazzale</div>
+                    <div class="text-xl font-mono font-bold">3.000 mq</div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="bg-white p-8 border border-gray-200 rounded-lg">
+                <h3 class="font-bold text-lg mb-4">Descrizione Tecnica</h3>
+                <div class="prose prose-sm text-gray-600 max-w-none">
+                    <p>Immobile logistico "Grade A" situato in posizione strategica a 2km dal Porto di Trieste. La struttura è costituita da un unico corpo di fabbrica rettangolare senza pilastri centrali, ottimizzato per stoccaggio intensivo.</p>
+                    <ul class="list-disc pl-5 space-y-2 mt-4">
+                        <li>Pavimentazione industriale portata 5t/mq</li>
+                        <li>Impianto Sprinkler ESFR a norma</li>
+                        <li>Illuminazione LED con sensori di movimento</li>
+                        <li>Palazzina uffici annessa di 300mq su due livelli</li>
+                        <li>Cabina elettrica di proprietà (Media Tensione)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Map Preview (Fake Image for speed) -->
+            <div class="h-64 bg-gray-200 rounded-lg overflow-hidden border border-gray-300 relative">
+                 <img src="https://mt1.google.com/vt/lyrs=m&x=8850&y=5840&z=13" class="w-full h-full object-cover grayscale opacity-50">
+                 <button class="absolute inset-0 m-auto bg-white px-4 py-2 h-10 w-40 rounded shadow text-xs font-bold uppercase">Apri Mappa</button>
+            </div>
+        </div>
+
+        <!-- RIGHT: CONTACT & ACTIONS -->
+        <div class="lg:col-span-1">
+            <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm sticky top-24">
+                <div class="mb-6 pb-6 border-b border-gray-100">
+                    <div class="text-xs font-bold text-gray-400 uppercase mb-1">Prezzo Richiesto</div>
+                    <div class="text-3xl font-bold text-brand-dark">€ 1.200.000</div>
+                    <div class="text-xs text-gray-400 mt-1">+ IVA di Legge</div>
+                </div>
+
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden"><img src="https://randomuser.me/api/portraits/men/32.jpg"></div>
+                    <div>
+                        <div class="font-bold text-sm">Alessandro V.</div>
+                        <div class="text-xs text-gray-500">Senior Broker</div>
+                    </div>
+                </div>
+
+                <form class="space-y-4">
+                    <input type="text" placeholder="Nome e Cognome" class="w-full bg-gray-50 border border-gray-300 rounded p-2 text-sm">
+                    <input type="email" placeholder="Email Aziendale" class="w-full bg-gray-50 border border-gray-300 rounded p-2 text-sm">
+                    <input type="tel" placeholder="Telefono" class="w-full bg-gray-50 border border-gray-300 rounded p-2 text-sm">
+                    <textarea rows="3" placeholder="Salve, vorrei maggiori informazioni sul Rif: IND-402..." class="w-full bg-gray-50 border border-gray-300 rounded p-2 text-sm"></textarea>
+                    
+                    <button class="w-full bg-brand-primary text-white font-bold py-3 rounded hover:bg-blue-700 transition uppercase text-xs tracking-wide">Invia Richiesta</button>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <a href="#" class="text-xs font-bold text-gray-400 underline hover:text-black">Scarica Planimetria (DWG)</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<script>document.addEventListener("submit",function(event){if(event.target&&event.target.matches("form")){event.preventDefault();event.stopImmediatePropagation();alert("Demo portfolio: nessun dato è stato inviato o salvato.");}},true);</script></body>
+</html>

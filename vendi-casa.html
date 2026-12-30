@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendi Casa | Tirabora Immobiliare</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tirabora: {
+              red: '#A82B2B',
+              dark: '#2D2D2D',
+              gray: '#6B7280',
+              light: '#F9FAFB'
+            }
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          boxShadow: {
+            soft: '0 14px 60px rgba(17, 24, 39, 0.10)',
+            card: '0 18px 50px rgba(17, 24, 39, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { scroll-behavior: smooth; }
+    .ring-soft { box-shadow: 0 0 0 1px rgba(17,24,39,0.06); }
+    .hover-lift { transition: transform .35s ease, box-shadow .35s ease; }
+    .hover-lift:hover { transform: translateY(-6px); box-shadow: 0 22px 60px rgba(17,24,39,0.16); }
+    .btn-primary { transition: transform .2s ease, background .2s ease; }
+    .btn-primary:active { transform: translateY(1px); }
+    .focus-soft:focus { outline: none; box-shadow: 0 0 0 4px rgba(168,43,43,0.14); border-color: #A82B2B; }
+  </style>
+</head>
+
+<body class="bg-white text-tirabora-dark">
+  <!-- NAV -->
+  <nav class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-tirabora-red rounded-xl flex items-center justify-center shadow-soft">
+          <i class="fas fa-home text-white text-xl"></i>
+        </div>
+        <div>
+          <div class="text-xl font-extrabold leading-none">Tirabora Immobiliare</div>
+          <div class="text-xs text-tirabora-gray">Trieste • dal 1993</div>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="vendita.html" class="text-tirabora-dark hover:text-tirabora-red font-medium transition">Vendita</a>
+        <a href="affitti.html" class="text-tirabora-dark hover:text-tirabora-red font-medium transition">Affitti</a>
+        <a href="vendi-casa.html" class="text-tirabora-red font-semibold">Vendi Casa</a>
+        <a href="chi-siamo.html" class="text-tirabora-dark hover:text-tirabora-red font-medium transition">Chi Siamo</a>
+        <a href="contatti.html" class="bg-tirabora-red text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-red-700 transition btn-primary shadow-soft">
+          Contattaci
+        </a>
+      </div>
+
+      <a href="#" data-portfolio-contact="disabled" class="hidden md:flex items-center gap-2 text-tirabora-red font-extrabold">
+        <i class="fas fa-phone"></i><span>040 634112</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="pt-28 lg:pt-32 bg-gradient-to-br from-tirabora-light via-white to-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-14 lg:py-16">
+      <div class="max-w-3xl">
+        <p class="text-sm uppercase tracking-[0.2em] text-tirabora-gray">Valutazione gratuita</p>
+        <h1 class="text-4xl lg:text-6xl font-extrabold tracking-tight mt-2">
+          Vendi casa con noi.
+        </h1>
+        <p class="text-lg lg:text-xl text-tirabora-gray mt-4 leading-relaxed">
+          Ti affianchiamo dal primo sopralluogo al rogito: valutazione, documentazione, pubblicità e trattativa. Senza stress.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#form-valutazione" class="inline-flex items-center justify-center gap-2 bg-tirabora-red text-white px-6 py-3 rounded-xl font-bold shadow-soft hover:bg-red-700 transition btn-primary">
+            <i class="fas fa-calculator"></i>Richiedi valutazione gratuita
+          </a>
+          <a href="#" data-portfolio-contact="disabled" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold border border-gray-200 hover:border-tirabora-red hover:text-tirabora-red transition">
+            <i class="fas fa-phone"></i>Chiamaci: 040 634112
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- COME FUNZIONA -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 py-14">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-3xl lg:text-4xl font-extrabold">Come funziona</h2>
+      <p class="mt-3 text-tirabora-gray">Quattro passaggi per vendere serenamente.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-2xl p-6 ring-soft hover-lift text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-tirabora-light ring-soft flex items-center justify-center">
+          <div class="text-3xl font-extrabold text-tirabora-red">1</div>
+        </div>
+        <h3 class="mt-4 font-extrabold text-lg">Valutazione</h3>
+        <p class="mt-2 text-sm text-tirabora-gray">
+          Sopralluogo gratuito e stima di mercato trasparente.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 ring-soft hover-lift text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-tirabora-light ring-soft flex items-center justify-center">
+          <div class="text-3xl font-extrabold text-tirabora-red">2</div>
+        </div>
+        <h3 class="mt-4 font-extrabold text-lg">Documenti</h3>
+        <p class="mt-2 text-sm text-tirabora-gray">
+          Ti guidiamo nella raccolta: APE, planimetrie, certificati.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 ring-soft hover-lift text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-tirabora-light ring-soft flex items-center justify-center">
+          <div class="text-3xl font-extrabold text-tirabora-red">3</div>
+        </div>
+        <h3 class="mt-4 font-extrabold text-lg">Promozione</h3>
+        <p class="mt-2 text-sm text-tirabora-gray">
+          Pubblicità multi-canale e visite organizzate.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 ring-soft hover-lift text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-tirabora-light ring-soft flex items-center justify-center">
+          <div class="text-3xl font-extrabold text-tirabora-red">4</div>
+        </div>
+        <h3 class="mt-4 font-extrabold text-lg">Rogito</h3>
+        <p class="mt-2 text-sm text-tirabora-gray">
+          Ti accompagniamo fino alla firma dal notaio.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VANTAGGI -->
+  <section class="bg-tirabora-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-14">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl lg:text-4xl font-extrabold">Perché sceglierci</h2>
+        <p class="mt-3 text-tirabora-gray">Affidabilità e concretezza, dal 1993.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 ring-soft">
+          <div class="w-12 h-12 rounded-2xl bg-tirabora-light ring-soft flex items-center justify-center">
+            <i class="fas fa-shield-halved text-tirabora-red text-xl"></i>
+          </div>
+          <h3 class="mt-4 font-extrabold text-lg">Trasparenza totale</h3>
+          <p class="mt-2 text-sm text-tirabora-gray leading-relaxed">
+            Valutazioni realistiche, tempi chiari, zero promesse irrealizzabili.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 ring-soft">
+          <div class="w-12 h-12 rounded-2xl bg-tirabora-light ring-soft flex items-center justify-center">
+            <i class="fas fa-users text-tirabora-red text-xl"></i>
+          </div>
+          <h3 class="mt-4 font-extrabold text-lg">Clienti qualificati</h3>
+          <p class="mt-2 text-sm text-tirabora-gray leading-relaxed">
+            Selezioniamo acquirenti seri per visite mirate e meno dispendio di tempo.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 ring-soft">
+          <div class="w-12 h-12 rounded-2xl bg-tirabora-light ring-soft flex items-center justify-center">
+            <i class="fas fa-headset text-tirabora-red text-xl"></i>
+          </div>
+          <h3 class="mt-4 font-extrabold text-lg">Supporto completo</h3>
+          <p class="mt-2 text-sm text-tirabora-gray leading-relaxed">
+            Consulenza legale, tecnica e fiscale: un unico referente per tutto.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM VALUTAZIONE -->
+  <section id="form-valutazione" class="max-w-5xl mx-auto px-6 lg:px-12 py-16">
+    <div class="bg-white rounded-3xl p-8 lg:p-12 ring-soft shadow-card">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl lg:text-4xl font-extrabold">Richiedi valutazione gratuita</h2>
+        <p class="mt-3 text-tirabora-gray">Compila il form: ti contattiamo entro 24 ore per fissare un sopralluogo.</p>
+      </div>
+
+      <form class="space-y-6" onsubmit="return inviaValutazione(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-bold text-tirabora-dark mb-2">Nome*</label>
+            <input required type="text" placeholder="Mario" class="focus-soft w-full px-4 py-3 rounded-xl border border-gray-200 transition">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-tirabora-dark mb-2">Cognome*</label>
+            <input required type="text" placeholder="Rossi" class="focus-soft w-full px-4 py-3 rounded-xl border border-gray-200 transition">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-bold text-tirabora-dark mb-2">Email*</label>
+            <input required type="email" placeholder="mario.rossi@esempio.it" class="focus-soft w-full px-4 py-3 rounded-xl border border-gray-200 transition">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-tirabora-dark mb-2">Telefono*</label>
+            <input required type="tel" placeholder="333 123 4567" class="focus-soft w-full px-4 py-3 rounded-xl border border-gray-200 transition">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-bold text-tirabora-dark mb-2">Tipo immobile*</label>
+            <select required class="focus-soft w-full px-4 py-3 rounded-xl border border-gray-200 transition">
+              <option value="">Seleziona...</option>
+              <option value="appartamento">Appartamento</option>
+              <option value="villa">Villa/Casa indipendente</option>
+              <option value="attico">Attico</option>
+              <option value="terreno">Terreno</option>
+              <option value="commerciale">Locale commerciale</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-tirabora-dark mb-2">Zona*</label>
+            <input required type="text" placeholder="es. Barcola, Centro..." class="focus-soft w-full px-4 py-3 rounded-xl border border-gray-200 transition">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div>
+            <label class="block text-sm font-bold text-tirabora-dark mb-2">Superficie (mq)</label>
+            <input type="number" placeholder="100" class="focus-soft w-full px-4 py-3 rounded-xl border border-gray-200 transition">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-tirabora-dark mb-2">Camere</label>
+            <input type="number" placeholder="3" class="focus-soft w-full px-4 py-3 rounded-xl border border-gray-200 transition">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-tirabora-dark mb-2">Bagni</label>
+            <input type="number" placeholder="2" class="focus-soft w-full px-4 py-3 rounded-xl border border-gray-200 transition">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-tirabora-dark mb-2">Note aggiuntive</label>
+          <textarea rows="4" placeholder="Dettagli, stato dell'immobile, esigenze particolari..." class="focus-soft w-full px-4 py-3 rounded-xl border border-gray-200 transition resize-none"></textarea>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <input required type="checkbox" id="privacy-vendi" class="mt-1">
+          <label for="privacy-vendi" class="text-sm text-tirabora-gray">
+            Accetto la <a href="#" class="text-tirabora-red font-semibold hover:underline">privacy policy</a> e autorizzo il trattamento dei dati.*
+          </label>
+        </div>
+
+        <button type="submit" class="w-full bg-tirabora-red text-white py-4 rounded-xl font-extrabold text-lg shadow-soft hover:bg-red-700 transition btn-primary">
+          <i class="fas fa-paper-plane mr-2"></i>Invia richiesta di valutazione
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 pb-16">
+    <div class="bg-tirabora-red rounded-3xl p-8 lg:p-10 text-white shadow-card">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div>
+          <h3 class="text-2xl lg:text-3xl font-extrabold">Preferisci parlare subito?</h3>
+          <p class="mt-2 text-white/85">Chiamaci o scrivici su WhatsApp: ti diamo tutte le info senza impegno.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="#" data-portfolio-contact="disabled" class="inline-flex items-center justify-center gap-2 bg-white text-tirabora-red px-6 py-3 rounded-xl font-extrabold hover:bg-white/90 transition">
+            <i class="fas fa-phone"></i>Chiama ora
+          </a>
+          <a href="#" data-portfolio-contact="disabled" target="_blank" class="inline-flex items-center justify-center gap-2 border border-white/40 px-6 py-3 rounded-xl font-semibold hover:bg-white/10 transition">
+            <i class="fab fa-whatsapp"></i>WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-tirabora-dark text-white mt-10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <div class="text-2xl font-extrabold">Tirabora Immobiliare</div>
+          <p class="text-white/70 mt-2">Trieste • Servizi immobiliari dal 1993</p>
+        </div>
+        <div>
+          <div class="font-bold mb-3">Contatti</div>
+          <div class="text-white/70 text-sm space-y-2">
+            <div>Corso Italia 24, Trieste</div>
+            <div><a class="hover:text-white" href="#" data-portfolio-contact="disabled">040 634112</a></div>
+            <div><a class="hover:text-white" href="#" data-portfolio-contact="disabled">info@tirabora.it</a></div>
+          </div>
+        </div>
+        <div>
+          <div class="font-bold mb-3">Orari</div>
+          <div class="text-white/70 text-sm space-y-2">
+            <div>Lun–Ven: 09:00–13:00 / 14:00–19:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 mt-10 pt-6 text-center text-white/50 text-sm">
+        © 2026 Tirabora Immobiliare
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function inviaValutazione(e) {
+      e.preventDefault();
+      alert('✅ Richiesta inviata!\n\nTi contatteremo entro 24 ore per fissare un sopralluogo gratuito.\n\n(In produzione: integra con backend o servizio email)');
+      return false;
+    }
+  </script>
+<script>document.addEventListener("submit",function(event){if(event.target&&event.target.matches("form")){event.preventDefault();event.stopImmediatePropagation();alert("Demo portfolio: nessun dato è stato inviato o salvato.");}},true);</script><script>document.addEventListener("click",function(event){var item=event.target.closest("[data-portfolio-contact]");if(item){event.preventDefault();event.stopImmediatePropagation();alert("Demo portfolio: i contatti reali sono disattivati.");}},true);</script></body>
+</html>

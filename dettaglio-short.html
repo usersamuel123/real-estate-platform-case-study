@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Loft Piazza Borsa | Tirabora Short Rent</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { cyan: { 500: '#06b6d4', 600: '#0891b2' } },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+
+<!-- NAV COMPATTA -->
+<nav class="fixed top-0 w-full z-50 bg-white border-b border-gray-100 h-20 flex items-center justify-between px-6 lg:px-12">
+    <a href="short-rent.html" class="flex items-center gap-2 text-cyan-600 font-bold hover:text-cyan-800 transition">
+        <i class="fas fa-chevron-left text-xs"></i> Tirabora Short Rent
+    </a>
+    <div class="flex gap-4">
+        <button class="flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg transition"><i class="fas fa-share"></i> Condividi</button>
+        <button class="flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg transition"><i class="far fa-heart"></i> Salva</button>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="pt-28 pb-20 max-w-7xl mx-auto px-6">
+    
+    <!-- TITLE HEAD -->
+    <div class="mb-6">
+        <h1 class="text-3xl font-serif font-bold mb-2">Loft Piazza Borsa - Design nel cuore di Trieste</h1>
+        <div class="flex items-center gap-4 text-sm text-gray-500">
+            <span class="flex items-center gap-1 font-bold text-black"><i class="fas fa-star text-xs"></i> 4.92</span>
+            <span class="underline cursor-pointer hover:text-black">128 recensioni</span>
+            <span>•</span>
+            <span class="font-bold text-gray-700">Superhost</span>
+            <span>•</span>
+            <span class="underline cursor-pointer hover:text-black">Trieste, Friuli-Venezia Giulia, Italia</span>
+        </div>
+    </div>
+
+    <!-- MOSAIC GALLERY -->
+    <div class="grid grid-cols-4 grid-rows-2 gap-2 h-[400px] md:h-[500px] rounded-2xl overflow-hidden mb-12 relative group cursor-pointer">
+        <div class="col-span-2 row-span-2 relative">
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200" class="w-full h-full object-cover hover:opacity-90 transition">
+        </div>
+        <div class="col-span-1 row-span-1">
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800" class="w-full h-full object-cover hover:opacity-90 transition">
+        </div>
+        <div class="col-span-1 row-span-1">
+            <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800" class="w-full h-full object-cover hover:opacity-90 transition">
+        </div>
+        <div class="col-span-1 row-span-1">
+            <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=800" class="w-full h-full object-cover hover:opacity-90 transition">
+        </div>
+        <div class="col-span-1 row-span-1 relative">
+            <img src="https://images.unsplash.com/photo-1484154218962-a1c002085d2f?w=800" class="w-full h-full object-cover hover:opacity-90 transition">
+            <button class="absolute bottom-4 right-4 bg-white border border-black px-4 py-2 rounded-lg text-xs font-bold shadow-sm hover:bg-gray-100 transition"><i class="fas fa-th mr-2"></i> Mostra tutte le foto</button>
+        </div>
+    </div>
+
+    <!-- CONTENT GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+        
+        <!-- LEFT COLUMN (Details) -->
+        <div class="lg:col-span-2">
+            
+            <!-- Host Info -->
+            <div class="flex justify-between items-center pb-8 border-b border-gray-200">
+                <div>
+                    <h2 class="text-xl font-bold mb-1">Intero alloggio: loft. Host: Elena</h2>
+                    <p class="text-gray-500 text-sm">4 ospiti • 1 camera da letto • 2 letti • 1 bagno</p>
+                </div>
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-14 h-14 rounded-full object-cover border border-gray-200">
+            </div>
+
+            <!-- Features -->
+            <div class="py-8 border-b border-gray-200 space-y-6">
+                <div class="flex gap-4">
+                    <i class="fas fa-briefcase text-xl text-gray-500 mt-1"></i>
+                    <div>
+                        <h3 class="font-bold">Spazio di lavoro dedicato</h3>
+                        <p class="text-sm text-gray-500">Una stanza con wifi veloce e scrivania per lavorare.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <i class="fas fa-door-open text-xl text-gray-500 mt-1"></i>
+                    <div>
+                        <h3 class="font-bold">Self check-in</h3>
+                        <p class="text-sm text-gray-500">Fai il check-in usando la cassetta di sicurezza.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <i class="fas fa-medal text-xl text-gray-500 mt-1"></i>
+                    <div>
+                        <h3 class="font-bold">Elena è un Superhost</h3>
+                        <p class="text-sm text-gray-500">I Superhost sono host esperti e molto apprezzati.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="py-8 border-b border-gray-200">
+                <p class="leading-relaxed text-gray-700">
+                    Splendido loft open-space situato proprio dietro Piazza della Borsa, nel cuore pulsante di Trieste. 
+                    Ristrutturato nel 2024, offre finiture di pregio, travi a vista originali e ogni comfort moderno.
+                    A due passi da Piazza Unità e dal lungomare. Perfetto per coppie o nomadi digitali.
+                </p>
+                <button class="font-bold underline mt-4 flex items-center gap-1">Mostra altro <i class="fas fa-chevron-right text-xs"></i></button>
+            </div>
+
+            <!-- Reviews Preview -->
+            <div class="py-12">
+                <h2 class="text-xl font-bold mb-8 flex items-center gap-2"><i class="fas fa-star text-sm"></i> 4.92 · 128 recensioni</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Review 1 -->
+                    <div>
+                        <div class="flex gap-3 items-center mb-3">
+                            <div class="w-10 h-10 bg-gray-200 rounded-full overflow-hidden"><img src="https://randomuser.me/api/portraits/men/32.jpg"></div>
+                            <div><div class="font-bold text-sm">Marco</div><div class="text-xs text-gray-500">Ottobre 2025</div></div>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">"Appartamento fantastico, posizione imbattibile. Pulizia impeccabile e Elena è stata gentilissima."</p>
+                    </div>
+                    <!-- Review 2 -->
+                    <div>
+                        <div class="flex gap-3 items-center mb-3">
+                            <div class="w-10 h-10 bg-gray-200 rounded-full overflow-hidden"><img src="https://randomuser.me/api/portraits/women/44.jpg"></div>
+                            <div><div class="font-bold text-sm">Sarah</div><div class="text-xs text-gray-500">Settembre 2025</div></div>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">"Beautiful loft! The design is amazing and very cozy. Highly recommended for a weekend in Trieste."</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN (Sticky Booking Box) -->
+        <div class="lg:col-span-1 relative">
+            <div class="sticky top-28 bg-white border border-gray-200 shadow-xl rounded-xl p-6">
+                <div class="flex justify-between items-end mb-6">
+                    <div><span class="text-2xl font-bold">€ 120</span> <span class="text-gray-500 text-sm">notte</span></div>
+                    <div class="text-xs font-bold underline cursor-pointer">128 recensioni</div>
+                </div>
+
+                <div class="border border-gray-400 rounded-lg mb-4">
+                    <div class="grid grid-cols-2 border-b border-gray-400">
+                        <div class="p-3 border-r border-gray-400">
+                            <div class="text-[10px] font-bold uppercase">Check-in</div>
+                            <div class="text-sm text-gray-600">Add date</div>
+                        </div>
+                        <div class="p-3">
+                            <div class="text-[10px] font-bold uppercase">Check-out</div>
+                            <div class="text-sm text-gray-600">Add date</div>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <div class="text-[10px] font-bold uppercase">Ospiti</div>
+                        <div class="text-sm text-gray-600">1 ospite</div>
+                    </div>
+                </div>
+
+                <button class="w-full bg-cyan-600 text-white font-bold py-3 rounded-lg hover:bg-cyan-700 transition mb-4">Prenota</button>
+                <div class="text-center text-xs text-gray-500 mb-6">Non riceverai alcun addebito in questa fase</div>
+
+                <div class="space-y-3 text-sm text-gray-600">
+                    <div class="flex justify-between">
+                        <span class="underline">€ 120 x 5 notti</span>
+                        <span>€ 600</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="underline">Costi di pulizia</span>
+                        <span>€ 40</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="underline">Costi del servizio</span>
+                        <span>€ 85</span>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-200 mt-4 pt-4 flex justify-between font-bold text-lg">
+                    <span>Totale</span>
+                    <span>€ 725</span>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>

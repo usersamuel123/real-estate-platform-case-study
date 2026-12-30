@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Autorimessa Via dell'Agro | Tirabora Cantieri</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tirabora: {
+                            gold: '#FACC15',
+                            dark: '#1a1a1a',
+                            green: '#86efac' // Verde tecnico
+                        }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .highlight-overlay {
+            mix-blend-mode: multiply; /* Effetto evidenziatore */
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        .highlight-overlay:hover { opacity: 0.4; }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur border-b border-gray-100 h-20 flex items-center justify-between px-6 lg:px-12">
+    <a href="cantieri.html" class="text-sm font-bold uppercase tracking-wider text-gray-400 hover:text-black transition">
+        <i class="fas fa-arrow-left mr-2"></i> Torna ai progetti
+    </a>
+    <div class="font-bold text-lg font-serif">Autorimessa Via dell'Agro</div>
+    <a href="contatti.html" class="bg-black text-white px-6 py-2 rounded font-bold text-xs uppercase tracking-wide hover:bg-tirabora-gold hover:text-black transition">Richiedi Info</a>
+</nav>
+
+<!-- HERO RENDER (Con effetto Green Highlight) -->
+<header class="relative w-full h-[80vh] mt-20 bg-gray-100 overflow-hidden flex items-center justify-center">
+    <!-- Immagine di fondo (Render Grigio Neutro) -->
+    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
+         class="absolute inset-0 w-full h-full object-cover grayscale opacity-50">
+    
+    <!-- Area Evidenziata (Il poligono verde dello screenshot) -->
+    <!-- Simuliamo l'area verde con un DIV in multiply mode -->
+    <div class="absolute w-[60%] h-[50%] bg-tirabora-green highlight-overlay transform skew-x-12 rotate-3 border-4 border-green-500 rounded-xl flex items-center justify-center">
+        <span class="bg-white px-4 py-2 rounded font-bold text-xs shadow-lg transform -skew-x-12 -rotate-3 text-green-800">Area Intervento: Lotto B</span>
+    </div>
+
+    <!-- Titolo Fluttuante -->
+    <div class="absolute bottom-10 left-10 bg-white p-6 shadow-2xl max-w-md border-l-4 border-tirabora-gold">
+        <span class="text-xs font-bold text-gray-400 uppercase mb-2 block">Nuova Costruzione</span>
+        <h1 class="text-4xl font-serif font-bold mb-2">Via dell'Agro</h1>
+        <p class="text-gray-600 text-sm">Realizzazione di 40 box auto interrati con accesso automatizzato.</p>
+    </div>
+</header>
+
+<!-- INFO & TIMELINE -->
+<section class="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-20">
+    
+    <!-- Dati Tecnici -->
+    <div>
+        <h2 class="text-2xl font-serif font-bold mb-8">Dettagli Progetto</h2>
+        <div class="grid grid-cols-2 gap-6 mb-12">
+            <div class="bg-gray-50 p-6 rounded border border-gray-100">
+                <div class="text-xs font-bold text-gray-400 uppercase mb-1">Unità Totali</div>
+                <div class="text-3xl font-bold">40</div>
+            </div>
+            <div class="bg-gray-50 p-6 rounded border border-gray-100">
+                <div class="text-xs font-bold text-gray-400 uppercase mb-1">Metrature</div>
+                <div class="text-3xl font-bold">18-35 <span class="text-sm font-normal text-gray-400">mq</span></div>
+            </div>
+            <div class="bg-gray-50 p-6 rounded border border-gray-100">
+                <div class="text-xs font-bold text-gray-400 uppercase mb-1">Sicurezza</div>
+                <div class="text-xl font-bold">CCTV 24/7</div>
+            </div>
+            <div class="bg-gray-50 p-6 rounded border border-gray-100">
+                <div class="text-xs font-bold text-gray-400 uppercase mb-1">Ricarica</div>
+                <div class="text-xl font-bold">Wallbox Ready</div>
+            </div>
+        </div>
+        
+        <div class="bg-tirabora-gold/10 border border-tirabora-gold p-6 rounded">
+            <h3 class="font-bold mb-2"><i class="fas fa-file-pdf mr-2 text-yellow-600"></i> Documentazione</h3>
+            <p class="text-sm text-gray-600 mb-4">Scarica la brochure tecnica e il listino prezzi aggiornato.</p>
+            <button class="text-xs font-bold uppercase underline hover:text-yellow-600">Download PDF</button>
+        </div>
+    </div>
+
+    <!-- Timeline (Come da screenshot: Agosto 2026) -->
+    <div class="relative pl-8 border-l-2 border-gray-100">
+        <h2 class="text-2xl font-serif font-bold mb-12">Cronoprogramma</h2>
+
+        <!-- Step 1 -->
+        <div class="mb-12 relative">
+            <div class="absolute -left-[41px] w-6 h-6 bg-green-500 rounded-full border-4 border-white shadow"></div>
+            <div class="text-xs font-bold text-green-500 uppercase mb-1">Completato</div>
+            <h4 class="text-lg font-bold">Scavi e Movimento Terra</h4>
+            <p class="text-sm text-gray-500 mt-1">Gennaio 2025</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="mb-12 relative">
+            <div class="absolute -left-[41px] w-6 h-6 bg-tirabora-gold rounded-full border-4 border-white shadow animate-pulse"></div>
+            <div class="text-xs font-bold text-tirabora-gold uppercase mb-1">In Corso</div>
+            <h4 class="text-lg font-bold">Opere Strutturali in CA</h4>
+            <p class="text-sm text-gray-500 mt-1">Attualmente in esecuzione (Q1 2026)</p>
+        </div>
+
+        <!-- Step 3 (Target) -->
+        <div class="mb-12 relative opacity-50">
+            <div class="absolute -left-[41px] w-6 h-6 bg-gray-300 rounded-full border-4 border-white shadow"></div>
+            <div class="text-xs font-bold text-gray-400 uppercase mb-1">Previsto</div>
+            <h4 class="text-lg font-bold">Impiantistica e Finiture</h4>
+            <p class="text-sm text-gray-500 mt-1">Giugno 2026</p>
+        </div>
+
+        <!-- Step 4 (Consegna) -->
+        <div class="relative opacity-50">
+            <div class="absolute -left-[41px] w-6 h-6 bg-gray-300 rounded-full border-4 border-white shadow"></div>
+            <div class="text-xs font-bold text-gray-400 uppercase mb-1">Consegna</div>
+            <h4 class="text-4xl font-serif font-bold">Agosto 2026</h4>
+        </div>
+
+    </div>
+</section>
+
+<!-- DISPONIBILITA' -->
+<section class="bg-gray-50 py-20 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-serif font-bold mb-12 text-center">Unità Disponibili</h2>
+        <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-gray-100 border-b border-gray-200">
+                    <tr>
+                        <th class="p-6 text-xs font-bold text-gray-500 uppercase">Unità</th>
+                        <th class="p-6 text-xs font-bold text-gray-500 uppercase">Tipologia</th>
+                        <th class="p-6 text-xs font-bold text-gray-500 uppercase">Mq</th>
+                        <th class="p-6 text-xs font-bold text-gray-500 uppercase">Prezzo</th>
+                        <th class="p-6 text-xs font-bold text-gray-500 uppercase">Stato</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    <tr class="hover:bg-yellow-50 transition cursor-pointer">
+                        <td class="p-6 font-bold">Box 01</td>
+                        <td class="p-6">Singolo Standard</td>
+                        <td class="p-6">18 mq</td>
+                        <td class="p-6 font-mono">€ 45.000</td>
+                        <td class="p-6"><span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold uppercase">Libero</span></td>
+                    </tr>
+                    <tr class="hover:bg-yellow-50 transition cursor-pointer">
+                        <td class="p-6 font-bold">Box 04</td>
+                        <td class="p-6">Doppio in larghezza</td>
+                        <td class="p-6">32 mq</td>
+                        <td class="p-6 font-mono">€ 72.000</td>
+                        <td class="p-6"><span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold uppercase">Libero</span></td>
+                    </tr>
+                    <tr class="bg-gray-50 opacity-60">
+                        <td class="p-6 font-bold">Box 08</td>
+                        <td class="p-6">Singolo Large</td>
+                        <td class="p-6">22 mq</td>
+                        <td class="p-6 font-mono">-</td>
+                        <td class="p-6"><span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-bold uppercase">Venduto</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

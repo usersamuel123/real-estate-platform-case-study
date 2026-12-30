@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Pubblica Immobile | Tirabora Industry</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>tailwind.config = { theme: { extend: { colors: { brand: { dark: '#0f172a', primary: '#2563eb' } }, fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
+</head>
+<body class="bg-gray-50 text-slate-800">
+
+<div class="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md text-center">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-primary text-white text-xl font-bold mb-4"><i class="fas fa-building"></i></div>
+        <h2 class="text-3xl font-extrabold text-brand-dark">Vendi o Affitta con Noi</h2>
+        <p class="mt-2 text-sm text-gray-600">Inserisci i dati del tuo immobile industriale. Ti contatteremo entro 24h con una valutazione.</p>
+    </div>
+
+    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-xl">
+        <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-gray-200">
+            <form class="space-y-6">
+                
+                <!-- Step 1: Anagrafica Immobile -->
+                <div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100">Dati Immobile</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Tipologia</label>
+                            <select class="w-full border-gray-300 rounded-md shadow-sm border p-2 text-sm">
+                                <option>Capannone</option>
+                                <option>Ufficio</option>
+                                <option>Negozio</option>
+                                <option>Terreno</option>
+                            </select>
+                        </div>
+                         <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Intenzione</label>
+                            <select class="w-full border-gray-300 rounded-md shadow-sm border p-2 text-sm">
+                                <option>Vendita</option>
+                                <option>Affitto</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Indirizzo Completo</label>
+                        <input type="text" class="w-full border-gray-300 rounded-md shadow-sm border p-2 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                         <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Mq Totali</label>
+                            <input type="number" class="w-full border-gray-300 rounded-md shadow-sm border p-2 text-sm">
+                        </div>
+                         <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Prezzo Desiderato</label>
+                            <input type="text" class="w-full border-gray-300 rounded-md shadow-sm border p-2 text-sm" placeholder="€">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Contatti -->
+                <div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100 mt-6">I Tuoi Contatti</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                         <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nome</label>
+                            <input type="text" class="w-full border-gray-300 rounded-md shadow-sm border p-2 text-sm">
+                        </div>
+                         <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Azienda (Opz)</label>
+                            <input type="text" class="w-full border-gray-300 rounded-md shadow-sm border p-2 text-sm">
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Email</label>
+                        <input type="email" class="w-full border-gray-300 rounded-md shadow-sm border p-2 text-sm">
+                    </div>
+                    <div class="mt-4">
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Telefono</label>
+                        <input type="tel" class="w-full border-gray-300 rounded-md shadow-sm border p-2 text-sm">
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 mt-4">
+                    <input type="checkbox" class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+                    <label class="text-xs text-gray-500">Accetto la Privacy Policy e il trattamento dati B2B.</label>
+                </div>
+
+                <div>
+                    <button type="button" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-bold text-white bg-brand-dark hover:bg-black focus:outline-none uppercase tracking-wide transition">
+                        Invia Richiesta Valutazione
+                    </button>
+                    <a href="industriale.html" class="block text-center mt-4 text-xs font-bold text-gray-400 hover:text-black">Annulla e torna al portale</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>document.addEventListener("submit",function(event){if(event.target&&event.target.matches("form")){event.preventDefault();event.stopImmediatePropagation();alert("Demo portfolio: nessun dato è stato inviato o salvato.");}},true);</script></body>
+</html>

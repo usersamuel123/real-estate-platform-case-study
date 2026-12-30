@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Private Access | Tirabora Luxury</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>tailwind.config = { theme: { extend: { colors: { gold: '#D4AF37' }, fontFamily: { serif: ['Cinzel', 'serif'], sans: ['Montserrat', 'sans-serif'] } } } }</script>
+</head>
+<body class="bg-black text-white h-screen flex items-center justify-center relative overflow-hidden"><div style="background:#dbeafe;color:#1e3a8a;font:600 12px Arial,sans-serif;padding:7px;text-align:center;position:absolute;top:0;left:0;right:0;z-index:100">DEMO PORTFOLIO · nessuna credenziale deve essere inserita</div>
+
+<!-- BG VIDEO -->
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+    <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1600" class="w-full h-full object-cover">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+
+<!-- BACK BUTTON -->
+<a href="luxury.html" class="absolute top-8 left-8 text-xs tracking-[0.3em] text-gray-500 hover:text-gold transition">
+    <i class="fas fa-arrow-left mr-2"></i> RETURN
+</a>
+
+<!-- MAIN CONTENT -->
+<div class="relative z-10 w-full max-w-md p-8 text-center">
+    
+    <div class="mb-12">
+        <i class="fas fa-crown text-4xl text-gold mb-6"></i>
+        <h1 class="text-3xl font-serif text-white tracking-widest mb-2">PRIVATE COLLECTION</h1>
+        <p class="text-[10px] text-gray-500 tracking-[0.4em] uppercase">Members Only</p>
+    </div>
+
+    <!-- FAKE LOGIN FORM -->
+    <form class="space-y-6">
+        <div class="relative group">
+            <input type="text" class="w-full bg-transparent border-b border-gray-800 py-4 text-center text-gold tracking-[0.2em] outline-none focus:border-gold transition-colors placeholder-gray-800" readonly autocomplete="off" placeholder="Solo demo" >
+        </div>
+        <div class="relative group">
+            <input type="password" class="w-full bg-transparent border-b border-gray-800 py-4 text-center text-gold tracking-[0.2em] outline-none focus:border-gold transition-colors placeholder-gray-800" readonly autocomplete="off" placeholder="Solo demo" >
+        </div>
+
+        <button type="button" onclick="alert('Accesso Negato. Contattare il Concierge.')" class="w-full mt-12 bg-gold/10 border border-gold text-gold py-4 text-xs font-bold tracking-[0.3em] hover:bg-gold hover:text-black transition duration-500">
+            ENTER
+        </button>
+    </form>
+
+    <div class="mt-16 border-t border-gray-900 pt-8">
+        <p class="text-xs text-gray-600 mb-4 font-sans">Non sei un membro?</p>
+        <a href="contatti.html" class="text-[10px] text-white tracking-[0.2em] border-b border-white/30 pb-1 hover:text-gold hover:border-gold transition">RICHIEDI ACCREDITO</a>
+    </div>
+    
+</div>
+
+<script>document.addEventListener("submit",function(event){if(event.target&&event.target.matches("form")){event.preventDefault();event.stopImmediatePropagation();alert("Demo portfolio: nessun dato è stato inviato o salvato.");}},true);</script></body>
+</html>

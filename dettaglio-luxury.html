@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Villa Carsica | Tirabora Private Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://images.unsplash.com/photo-1600596542815-e328d4de4bf7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>tailwind.config = { theme: { extend: { colors: { gold: '#C5A028', dark: '#050505' }, fontFamily: { serif: ['Cinzel', 'serif'], sans: ['Montserrat', 'sans-serif'] } } } }</script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-dark text-white font-sans selection:bg-gold selection:text-black">
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 px-8 py-6 flex justify-between items-center bg-black/50 backdrop-blur-md border-b border-white/5">
+    <a href="luxury.html" class="text-xs tracking-[0.3em] text-gray-400 hover:text-white transition"><i class="fas fa-arrow-left mr-2"></i> TORNA ALLA COLLEZIONE</a>
+    <div class="text-gold font-serif text-lg">VILLA CARSICA</div>
+    <button onclick="document.getElementById('inquire').scrollIntoView({behavior: 'smooth'})" class="bg-gold text-black px-6 py-2 text-[10px] font-bold tracking-[0.2em] hover:bg-white transition">
+        INQUIRE
+    </button>
+</nav>
+
+<!-- HERO -->
+<header class="relative h-screen w-full">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://b8architecture.com/dev/wp-content/uploads/2025/07/b8-architecture-modern-luxury-villa-luz-yucatan-index.jpg');"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30"></div>
+    
+    <div class="absolute bottom-20 left-8 md:left-20">
+        <span class="text-gold text-xs tracking-[0.4em] block mb-4 animate-pulse">OFF MARKET</span>
+        <h1 class="text-6xl md:text-8xl font-serif mb-6 leading-none">Villa Carsica</h1>
+        <div class="flex gap-12 text-sm text-gray-300 font-light tracking-widest border-t border-white/20 pt-6 inline-block pr-20">
+            <span>5 CAMERE</span>
+            <span>6 BAGNI</span>
+            <span>850 MQ</span>
+            <span>PARCO 5000 MQ</span>
+        </div>
+    </div>
+</header>
+
+<!-- STORYTELLING SECTION -->
+<section class="py-32 px-6 md:px-20 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+    <div>
+        <h2 class="text-3xl md:text-5xl font-serif mb-8 text-white leading-tight">Un dialogo tra<br><span class="text-gold">Pietra e Luce.</span></h2>
+        <p class="text-gray-400 leading-loose text-lg font-light mb-8">
+            Progettata per scomparire nella natura, Villa Carsica è un esempio magistrale di architettura organica. 
+            Le grandi vetrate a tutta altezza annullano il confine tra interno ed esterno, mentre la pietra locale del Carso radica la struttura al territorio.
+        </p>
+        <p class="text-gray-400 leading-loose text-lg font-light">
+            Ogni dettaglio è stato curato su misura, dai pavimenti in rovere antico ai rivestimenti in marmo Aurisina. Un rifugio per chi cerca silenzio e bellezza.
+        </p>
+    </div>
+    <div class="relative h-[600px]">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-1000">
+    </div>
+</section>
+
+<!-- FULL WIDTH IMAGE -->
+<section class="w-full h-[80vh] overflow-hidden relative">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" class="w-full h-full object-cover fixed-attachment">
+    <div class="absolute bottom-10 right-10 bg-black/80 backdrop-blur p-8 max-w-sm">
+        <h3 class="font-serif text-2xl mb-2 text-gold">La Cucina</h3>
+        <p class="text-xs text-gray-400 leading-relaxed">Isola centrale in marmo nero Marquinia, elettrodomestici Gaggenau a scomparsa e cantina vini climatizzata a vista.</p>
+    </div>
+</section>
+
+<!-- DETAILS GRID -->
+<section class="py-32 bg-[#0a0a0a] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+        <div class="p-8 border border-white/5 hover:border-gold transition duration-500">
+            <i class="fas fa-swimming-pool text-3xl text-gold mb-4"></i>
+            <div class="text-xs tracking-[0.2em] uppercase text-gray-400">Infinity Pool</div>
+        </div>
+        <div class="p-8 border border-white/5 hover:border-gold transition duration-500">
+            <i class="fas fa-spa text-3xl text-gold mb-4"></i>
+            <div class="text-xs tracking-[0.2em] uppercase text-gray-400">Private Spa</div>
+        </div>
+        <div class="p-8 border border-white/5 hover:border-gold transition duration-500">
+            <i class="fas fa-shield-alt text-3xl text-gold mb-4"></i>
+            <div class="text-xs tracking-[0.2em] uppercase text-gray-400">High Security</div>
+        </div>
+        <div class="p-8 border border-white/5 hover:border-gold transition duration-500">
+            <i class="fas fa-helicopter text-3xl text-gold mb-4"></i>
+            <div class="text-xs tracking-[0.2em] uppercase text-gray-400">Helipad Ready</div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT (Private Negotiation) -->
+<section id="inquire" class="py-32 px-6 bg-black relative">
+    <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-4xl font-serif mb-4 text-white">Interessato a questa proprietà?</h2>
+        <p class="text-gold text-xs tracking-[0.4em] mb-12">TRATTATIVA RISERVATA • PRIVATE NEGOTIATION</p>
+        
+        <form class="space-y-8 text-left">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="relative group">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 group-hover:text-gold transition">Nome</label>
+                    <input type="text" class="w-full bg-transparent border-b border-gray-800 py-3 text-white outline-none focus:border-gold transition text-lg">
+                </div>
+                <div class="relative group">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 group-hover:text-gold transition">Cognome</label>
+                    <input type="text" class="w-full bg-transparent border-b border-gray-800 py-3 text-white outline-none focus:border-gold transition text-lg">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="relative group">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 group-hover:text-gold transition">Email</label>
+                    <input type="email" class="w-full bg-transparent border-b border-gray-800 py-3 text-white outline-none focus:border-gold transition text-lg">
+                </div>
+                <div class="relative group">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 group-hover:text-gold transition">Telefono</label>
+                    <input type="tel" class="w-full bg-transparent border-b border-gray-800 py-3 text-white outline-none focus:border-gold transition text-lg">
+                </div>
+            </div>
+
+            <button type="button" class="w-full bg-gold text-black py-5 text-xs font-bold tracking-[0.3em] hover:bg-white transition mt-12 uppercase">
+                Richiedi Dossier Privato
+            </button>
+            <p class="text-[10px] text-gray-600 text-center mt-4">Tirabora Luxury si impegna alla massima riservatezza. I vostri dati non saranno condivisi con terzi.</p>
+        </form>
+    </div>
+</section>
+
+<script>document.addEventListener("submit",function(event){if(event.target&&event.target.matches("form")){event.preventDefault();event.stopImmediatePropagation();alert("Demo portfolio: nessun dato è stato inviato o salvato.");}},true);</script></body>
+</html>

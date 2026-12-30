@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Tirabora Luxury | Private Collection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = { 
+            theme: { 
+                extend: { 
+                    colors: { gold: '#C5A028', dark: '#050505' }, 
+                    fontFamily: { serif: ['Cinzel', 'serif'], sans: ['Montserrat', 'sans-serif'] } 
+                } 
+            } 
+        }
+    </script>
+    <style>
+        .reveal-text { clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); }
+        html { scroll-behavior: smooth; }
+        
+        /* FIX LEGGIBILITÀ ESTREMO */
+        /* Gradiente Nero Solido che diventa trasparente */
+        .gradient-overlay-left { background: linear-gradient(to right, #000000 0%, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0) 100%); }
+        .gradient-overlay-right { background: linear-gradient(to left, #000000 0%, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0) 100%); }
+        
+        .text-glow { text-shadow: 0 0 20px rgba(0,0,0,0.8); }
+    </style>
+</head>
+<body class="bg-dark text-white overflow-x-hidden selection:bg-gold selection:text-black">
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 px-8 py-8 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent pointer-events-none">
+    <a href="index.html" class="pointer-events-auto text-2xl font-serif text-white tracking-widest hover:text-gold transition duration-300 drop-shadow-xl">TIRABORA <span class="text-xs align-top ml-1 text-gold">LUXURY</span></a>
+    
+    <div class="pointer-events-auto hidden md:flex gap-16 text-[10px] tracking-[0.3em] font-sans font-bold drop-shadow-xl">
+        <a href="#collection" class="hover:text-gold transition text-white">COLLECTION</a>
+        <a href="#offmarket" class="hover:text-gold transition text-white">OFF-MARKET</a>
+        <a href="private-area.html" class="hover:text-gold transition text-white">PRIVATE AREA</a>
+    </div>
+    
+    <a href="contatti.html" class="pointer-events-auto border border-white/20 bg-black/40 backdrop-blur px-6 py-3 text-[10px] tracking-[0.3em] hover:bg-gold hover:border-gold hover:text-black transition duration-500 text-white shadow-xl">
+        CONCIERGE
+    </a>
+</nav>
+
+<!-- HERO -->
+<header class="relative h-screen w-full overflow-hidden flex items-center justify-center">
+    <div class="absolute inset-0 bg-cover bg-center" id="hero-bg" 
+         style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+    <div class="absolute inset-0 bg-black/40"></div>
+    
+    <div class="relative z-10 text-center px-4">
+        <p class="text-xs md:text-sm tracking-[0.5em] mb-8 font-light reveal-anim text-gray-300 drop-shadow-md">TRIESTE • PORTOPICCOLO</p>
+        <h1 class="text-6xl md:text-9xl font-serif tracking-tight overflow-hidden leading-none text-white drop-shadow-2xl">
+            TIMELESS<br>ELEGANCE
+        </h1>
+    </div>
+</header>
+
+<!-- COLLECTION -->
+<section id="collection" class="py-20 bg-[#050505]">
+    <div class="flex flex-col gap-0">
+
+        <!-- ITEM 1: VILLA CARSICA -->
+        <a href="dettaglio-luxury.html" class="group relative w-full h-[80vh] overflow-hidden flex items-center cursor-pointer border-b border-white/5">
+            <!-- Immagine Background -->
+            <div class="absolute inset-0">
+                <img src="https://b8architecture.com/dev/wp-content/uploads/2025/07/b8-architecture-modern-luxury-villa-luz-yucatan-index.jpg" 
+                     class="w-full h-full object-cover transition duration-[1.5s] ease-out group-hover:scale-105 opacity-80 group-hover:opacity-100">
+            </div>
+            
+            <!-- Gradiente Nero Solido a Sinistra -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent w-full md:w-2/3"></div>
+
+            <!-- Contenuto -->
+            <div class="relative z-10 px-8 md:px-24 max-w-2xl">
+                <span class="text-gold text-xs tracking-[0.4em] block mb-4 font-bold">OPICINA • TRIESTE</span>
+                <h3 class="text-5xl md:text-8xl font-serif text-white mb-6 leading-none">VILLA<br>CARSICA</h3>
+                <p class="font-sans text-gray-300 mb-8 leading-relaxed text-lg border-l-2 border-gold pl-6">
+                    Una residenza modernista immersa nel parco naturale. Piscina a sfioro, spa privata e 5000mq di privacy assoluta.
+                </p>
+                <span class="inline-flex items-center gap-4 text-xs tracking-[0.3em] text-white font-bold group-hover:text-gold transition">
+                    ESPLORA DIMORA <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+
+        <!-- ITEM 2: PALAZZO TERGESTEO (Testo a Destra) -->
+        <a href="dettaglio-luxury.html" class="group relative w-full h-[80vh] overflow-hidden flex items-center justify-end cursor-pointer border-b border-white/5">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
+                     class="w-full h-full object-cover transition duration-[1.5s] ease-out group-hover:scale-105 opacity-80 group-hover:opacity-100">
+            </div>
+            
+            <!-- Gradiente Nero Solido a Destra -->
+            <div class="absolute inset-0 bg-gradient-to-l from-black via-black/80 to-transparent w-full md:w-2/3 ml-auto"></div>
+
+            <div class="relative z-10 px-8 md:px-24 max-w-2xl text-right">
+                <span class="text-gold text-xs tracking-[0.4em] block mb-4 font-bold">PIAZZA UNITÀ • TRIESTE</span>
+                <h3 class="text-5xl md:text-8xl font-serif text-white mb-6 leading-none">PALAZZO<br>TERGESTEO</h3>
+                <p class="font-sans text-gray-300 mb-8 leading-relaxed text-lg border-r-2 border-gold pr-6 ml-auto">
+                    Attico su due livelli nel cuore pulsante della città. Terrazza panoramica esclusiva con vista sul Golfo.
+                </p>
+                <span class="inline-flex items-center gap-4 text-xs tracking-[0.3em] text-white font-bold group-hover:text-gold transition flex-row-reverse">
+                    ESPLORA DIMORA <i class="fas fa-arrow-left"></i>
+                </span>
+            </div>
+        </a>
+
+        <!-- ITEM 3: SEAFRONT -->
+        <a href="dettaglio-luxury.html" class="group relative w-full h-[80vh] overflow-hidden flex items-center cursor-pointer">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
+                     class="w-full h-full object-cover transition duration-[1.5s] ease-out group-hover:scale-105 opacity-80 group-hover:opacity-100">
+            </div>
+            
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent w-full md:w-2/3"></div>
+
+            <div class="relative z-10 px-8 md:px-24 max-w-2xl">
+                <span class="text-gold text-xs tracking-[0.4em] block mb-4 font-bold">PORTOPICCOLO • SISTIANA</span>
+                <h3 class="text-5xl md:text-8xl font-serif text-white mb-6 leading-none">SEA<br>FRONT</h3>
+                <p class="font-sans text-gray-300 mb-8 leading-relaxed text-lg border-l-2 border-gold pl-6">
+                    Design minimalista sull'acqua. Posto barca privato di 20m incluso nella proprietà e accesso diretto al mare.
+                </p>
+                <span class="inline-flex items-center gap-4 text-xs tracking-[0.3em] text-white font-bold group-hover:text-gold transition">
+                    ESPLORA DIMORA <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 border-t border-white/5 text-center bg-black">
+    <a href="index.html" class="text-gold text-xs tracking-[0.3em] hover:text-white transition">TIRABORA GROUP</a>
+</footer>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to("#hero-bg", {
+        scrollTrigger: { trigger: "header", start: "top top", end: "bottom top", scrub: true },
+        y: 200, scale: 1.1
+    });
+</script>
+
+</body>
+</html>

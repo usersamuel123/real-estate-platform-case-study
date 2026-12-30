@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Tirabora Admin | Command Center</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { sidebar: '#1e293b', active: '#3b82f6', bg: '#f1f5f9' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar-link { transition: all 0.2s; border-left: 3px solid transparent; cursor: pointer; }
+        .sidebar-link:hover, .sidebar-link.active { background-color: rgba(255,255,255,0.05); border-left-color: #3b82f6; color: white; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-bg text-slate-800 font-sans min-h-screen flex flex-col md:flex-row"><div style="background:#dbeafe;color:#1e3a8a;font:600 12px Arial,sans-serif;padding:7px;text-align:center;position:absolute;top:0;left:0;right:0;z-index:100">DEMO PORTFOLIO · valori e record dimostrativi · nessun accesso a dati reali</div>
+    <!-- Sidebar Drawer (Mobile) -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden md:hidden"></div>
+    <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 transform -translate-x-full transition-transform duration-200 bg-sidebar text-slate-400 md:static md:translate-x-0 z-40 md:z-0">
+        <div class="h-16 flex items-center px-6 bg-slate-900 shadow-sm">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold mr-3">TB</div>
+            <div class="font-bold text-lg text-white tracking-tight">TIRABORA <span class="text-[10px] text-blue-400 font-normal uppercase ml-1">Admin</span></div>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-6 space-y-1">
+            <p class="px-6 text-xs font-bold uppercase tracking-wider mb-2 text-slate-500">Main</p>
+            <a onclick="switchView('dashboard', this)" class="sidebar-link active flex items-center gap-3 px-6 py-3 text-sm font-medium text-white">
+                <i class="fas fa-grid-2"></i> Dashboard
+            </a>
+            <a onclick="switchView('inbox', this)" class="sidebar-link flex items-center gap-3 px-6 py-3 text-sm font-medium">
+                <i class="fas fa-inbox"></i> Inbox <span class="ml-auto bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">8</span>
+            </a>
+            <p class="px-6 text-xs font-bold uppercase tracking-wider mt-6 mb-2 text-slate-500">Immobili</p>
+            <a onclick="switchView('properties', this)" class="sidebar-link flex items-center gap-3 px-6 py-3 text-sm font-medium">
+                <i class="fas fa-building"></i> Tutti gli Immobili
+            </a>
+            <a onclick="alert('Apre modale creazione')" class="sidebar-link flex items-center gap-3 px-6 py-3 text-sm font-medium">
+                <i class="fas fa-plus-circle text-blue-400"></i> Aggiungi Nuovo
+            </a>
+            <p class="px-6 text-xs font-bold uppercase tracking-wider mt-6 mb-2 text-slate-500">Web & Content</p>
+            <a onclick="switchView('blog', this)" class="sidebar-link flex items-center gap-3 px-6 py-3 text-sm font-medium">
+                <i class="fas fa-newspaper"></i> Blog Posts
+            </a>
+            <a onclick="switchView('users', this)" class="sidebar-link flex items-center gap-3 px-6 py-3 text-sm font-medium">
+                <i class="fas fa-users"></i> Utenti & Ruoli
+            </a>
+        </nav>
+        <div class="p-4 bg-slate-900 border-t border-slate-800">
+            <div class="flex items-center gap-3">
+                <img src="https://randomuser.me/api/portraits/men/46.jpg" class="w-10 h-10 rounded-full border-2 border-slate-700">
+                <div class="flex-1 min-w-0">
+                    <div class="text-sm font-bold text-white truncate">Mario Rossi</div>
+                    <div class="text-xs text-slate-500 truncate">Admin</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden md:ml-0 transition-all duration-200">
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 shadow-sm z-10">
+            <button id="menu-toggle" class="md:hidden p-2 text-slate-600" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="font-bold text-slate-700" id="page-title">Panoramica</div>
+            <div class="flex items-center gap-4">
+                <a href="index.html" target="_blank" class="text-xs font-bold uppercase text-blue-600 bg-blue-50 px-3 py-1.5 rounded hover:bg-blue-100 transition">Vedi Sito Live <i class="fas fa-external-link-alt ml-1"></i></a>
+            </div>
+        </header>
+        <main class="flex-1 overflow-y-auto p-6 bg-slate-50">
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="view-section fade-in">
+                <h1 class="text-2xl font-bold text-slate-900 mb-6">Bentornato, Mario</h1>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <div class="text-xs font-bold text-slate-400 uppercase">Vendite</div>
+                        <div class="text-2xl font-bold text-slate-900 mt-1">€ 4.2M</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <div class="text-xs font-bold text-slate-400 uppercase">Lead</div>
+                        <div class="text-2xl font-bold text-slate-900 mt-1">8</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-500 to-red-500 p-6 rounded-xl shadow-lg text-white">
+                        <div class="text-xs font-bold text-white/80 uppercase">Da Approvare</div>
+                        <div class="text-3xl font-bold mt-1">8</div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-slate-800 mb-4">Traffico Web</h3>
+                    <div class="h-64 w-full"><canvas id="trafficChart"></canvas></div>
+                </div>
+            </div>
+            <!-- Inbox View -->
+            <div id="view-inbox" class="view-section hidden fade-in">
+                <h1 class="text-2xl font-bold text-slate-900 mb-6">Messaggi & Lead</h1>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 divide-y divide-slate-100">
+                    <div class="p-4 flex gap-4 hover:bg-slate-50 cursor-pointer border-l-4 border-blue-500">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">JD</div>
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-800">John Doe (Azienda SRL)</span>
+                                <span class="text-xs text-slate-400">2 min fa</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1">Interesse per Capannone Zona Industriale (Rif: IND-402)...</p>
+                        </div>
+                    </div>
+                    <div class="p-4 flex gap-4 hover:bg-slate-50 cursor-pointer border-l-4 border-transparent">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold">LC</div>
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-800">Luca C.</span>
+                                <span class="text-xs text-slate-400">1 ora fa</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1">Richiesta valutazione immobile in Via Roma...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Properties View -->
+            <div id="view-properties" class="view-section hidden fade-in">
+                <div class="flex justify-between items-center mb-6">
+                    <h1 class="text-2xl font-bold text-slate-900">Gestione Immobili</h1>
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded font-bold text-sm hover:bg-blue-700">Export CSV</button>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="p-4">Foto</th>
+                                <th class="p-4">Riferimento</th>
+                                <th class="p-4">Titolo</th>
+                                <th class="p-4">Prezzo</th>
+                                <th class="p-4">Stato</th>
+                                <th class="p-4">Azioni</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="p-4"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=100" class="w-12 h-12 rounded object-cover"></td>
+                                <td class="p-4 font-mono text-slate-500">DEMO-01</td>
+                                <td class="p-4 font-bold">Immobile dimostrativo 1</td>
+                                <td class="p-4">—</td>
+                                <td class="p-4"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">Pubblicato</span></td>
+                                <td class="p-4 text-blue-600 font-bold cursor-pointer hover:underline">Modifica</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=100" class="w-12 h-12 rounded object-cover"></td>
+                                <td class="p-4 font-mono text-slate-500">DEMO-02</td>
+                                <td class="p-4 font-bold">Immobile dimostrativo 2</td>
+                                <td class="p-4">—</td>
+                                <td class="p-4"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs font-bold">Bozza</span></td>
+                                <td class="p-4 text-blue-600 font-bold cursor-pointer hover:underline">Modifica</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Blog View -->
+            <div id="view-blog" class="view-section hidden fade-in">
+                <h1 class="text-2xl font-bold text-slate-900 mb-6">Articoli Blog</h1>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="bg-white border border-slate-200 rounded-lg overflow-hidden group cursor-pointer hover:shadow-lg transition">
+                        <div class="h-32 bg-gray-200"><img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=400" class="w-full h-full object-cover"></div>
+                        <div class="p-4">
+                            <div class="text-xs font-bold text-green-600 mb-1">PUBBLICATO</div>
+                            <h3 class="font-bold text-slate-800">Mercato 2026: Previsioni</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 dashed border-2 flex items-center justify-center h-full rounded-lg cursor-pointer hover:bg-slate-50">
+                        <div class="text-center text-slate-400">
+                            <i class="fas fa-plus text-2xl mb-2"></i>
+                            <div class="font-bold text-sm">Nuovo Articolo</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Users View -->
+            <div id="view-users" class="view-section hidden fade-in">
+                <h1 class="text-2xl font-bold text-slate-900 mb-6">Gestione Utenti</h1>
+                <p class="text-slate-500">Elenco amministratori e agenti.</p>
+            </div>
+        </main>
+    </div>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+        function switchView(viewName, element) {
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.add('hidden');
+            });
+            const target = document.getElementById('view-' + viewName);
+            if(target) {
+                target.classList.remove('hidden');
+            }
+            document.querySelectorAll('.sidebar-link').forEach(el => {
+                el.classList.remove('active', 'text-white');
+                el.querySelector('i')?.classList.remove('text-blue-400');
+            });
+            if (element) {
+                element.classList.add('active');
+            }
+            const titles = {
+                'dashboard': 'Panoramica',
+                'inbox': 'Messaggi & Lead',
+                'properties': 'Inventario Immobili',
+                'blog': 'Gestione Contenuti',
+                'users': 'Team & Permessi'
+            };
+            document.getElementById('page-title').innerText = titles[viewName] || 'Admin';
+            if(window.innerWidth < 768) {
+                toggleSidebar();
+            }
+        }
+        const ctx = document.getElementById('trafficChart');
+        if(ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'],
+                    datasets: [{
+                        label: 'Visite',
+                        data: [12, 16, 10, 20, 18, 24, 17],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+        }
+    </script>
+</body>
+</html>

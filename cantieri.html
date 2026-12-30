@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Tirabora Cantieri | Mappa Progetti</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MAPPA: Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tirabora: {
+                            gold: '#FACC15', 
+                            dark: '#1a1a1a',
+                            green: '#86efac' 
+                        }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Marker Style */
+        .custom-pin {
+            background-color: #FACC15;
+            border: 2px solid white;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .custom-pin::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: black;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur shadow-sm h-20 flex items-center justify-between px-6 lg:px-12 border-b border-gray-100">
+    <a href="index.html" class="flex items-center gap-3">
+        <div class="bg-tirabora-gold text-black w-10 h-10 flex items-center justify-center rounded-lg font-bold text-xl border-2 border-black">
+            <i class="fas fa-hard-hat"></i>
+        </div>
+        <div class="leading-none">
+            <span class="block font-bold text-lg tracking-tight">TIRABORA</span>
+            <span class="block text-xs uppercase tracking-widest text-gray-500">Cantieri</span>
+        </div>
+    </a>
+
+    <div class="flex items-center gap-4">
+        <!-- Switcher -->
+        <div class="flex gap-2 border-r border-gray-200 pr-4">
+            <a href="cantieri.html" class="w-8 h-8 rounded-full bg-tirabora-gold flex items-center justify-center text-white text-xs shadow-md ring-2 ring-offset-2 ring-tirabora-gold"><i class="fas fa-hammer text-black"></i></a>
+            <a href="vendita.html" class="w-8 h-8 rounded-full bg-[#A82B2B] flex items-center justify-center text-white text-xs hover:scale-110 transition opacity-50 hover:opacity-100"><i class="fas fa-home"></i></a>
+            <a href="luxury.html" class="w-8 h-8 rounded-full bg-[#D4AF37] flex items-center justify-center text-white text-xs hover:scale-110 transition opacity-50 hover:opacity-100"><i class="fas fa-crown"></i></a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="relative h-[60vh] w-full mt-20">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4">
+        <h1 class="text-5xl font-bold font-serif uppercase tracking-tight mb-2">Costruiamo Trieste</h1>
+        <p class="text-xl font-light">Innovazione, recupero urbano e nuove visioni.</p>
+    </div>
+</header>
+
+<!-- MAPPA REALE -->
+<section class="max-w-7xl mx-auto px-6 -mt-20 relative z-10 mb-20">
+    <div class="bg-white p-4 rounded-xl shadow-2xl">
+        <div id="map" class="w-full h-[500px] rounded-lg z-10"></div>
+    </div>
+</section>
+
+<!-- FILTRI -->
+<section class="max-w-7xl mx-auto px-6 mb-20">
+    <div class="bg-white border border-gray-200 p-8 rounded-sm shadow-sm">
+        <h3 class="font-bold text-lg mb-6">Filtra Progetti</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-8">
+            <div>
+                <h4 class="text-sm font-bold mb-4">Tipologia</h4>
+                <div class="flex gap-4 text-sm text-gray-600 flex-wrap">
+                    <label class="flex items-center gap-2 cursor-pointer hover:text-black"><input type="checkbox" class="accent-black"> Residenziale</label>
+                    <label class="flex items-center gap-2 cursor-pointer hover:text-black"><input type="checkbox" class="accent-black"> Commerciale</label>
+                    <label class="flex items-center gap-2 cursor-pointer hover:text-black"><input type="checkbox" class="accent-black"> Garage/Box</label>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold mb-4">Stato Lavori</h4>
+                <div class="grid grid-cols-2 gap-2 text-sm text-gray-600">
+                    <label class="flex items-center gap-2 cursor-pointer hover:text-black"><input type="checkbox" class="accent-black"> In Progettazione</label>
+                    <label class="flex items-center gap-2 cursor-pointer hover:text-black"><input type="checkbox" class="accent-black"> Cantiere Avviato</label>
+                    <label class="flex items-center gap-2 cursor-pointer hover:text-black"><input type="checkbox" class="accent-black"> Pronta Consegna</label>
+                </div>
+            </div>
+        </div>
+        <button class="w-full bg-black text-white py-4 font-bold text-sm uppercase tracking-wide hover:bg-tirabora-gold hover:text-black transition">Vedi Risultati (3)</button>
+    </div>
+</section>
+
+<!-- LISTING -->
+<section class="max-w-7xl mx-auto px-6 pb-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <!-- CARD 1 -->
+    <a href="dettaglio-cantiere.html" class="group block bg-white border border-gray-200 hover:shadow-xl transition">
+        <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+            <div class="absolute top-4 left-4 bg-tirabora-gold text-black text-xs font-bold px-3 py-1 uppercase">Nuovo</div>
+        </div>
+        <div class="p-6">
+            <div class="text-xs text-gray-400 font-bold uppercase mb-1">Via dell'Agro</div>
+            <h3 class="text-xl font-bold font-serif mb-2 group-hover:text-tirabora-gold transition">Autorimessa dell'Agro</h3>
+            <p class="text-sm text-gray-500">Nuovi box auto interrati in zona servitissima.</p>
+        </div>
+    </a>
+    
+    <!-- CARD 2 -->
+    <a href="dettaglio-cantiere.html" class="group block bg-white border border-gray-200 hover:shadow-xl transition">
+        <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+        </div>
+        <div class="p-6">
+            <div class="text-xs text-gray-400 font-bold uppercase mb-1">Roiano</div>
+            <h3 class="text-xl font-bold font-serif mb-2 group-hover:text-tirabora-gold transition">Residenza Le Vele</h3>
+            <p class="text-sm text-gray-500">Appartamenti con terrazze vista mare.</p>
+        </div>
+    </a>
+    
+     <!-- CARD 3 -->
+    <a href="dettaglio-cantiere.html" class="group block bg-white border border-gray-200 hover:shadow-xl transition">
+        <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+        </div>
+        <div class="p-6">
+            <div class="text-xs text-gray-400 font-bold uppercase mb-1">Centro Storico</div>
+            <h3 class="text-xl font-bold font-serif mb-2 group-hover:text-tirabora-gold transition">Palazzo Hapsburg</h3>
+            <p class="text-sm text-gray-500">Restauro conservativo di pregio.</p>
+        </div>
+    </a>
+</section>
+
+<!-- SCRIPT MAPPA -->
+<script>
+    // Inizializza Mappa su Trieste
+    var map = L.map('map').setView([45.6495, 13.7768], 13);
+    
+    // Tile Layer (Satellite ibrido)
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri'
+    }).addTo(map);
+
+    // Custom Icon Function
+    var goldIcon = L.divIcon({
+        className: 'custom-pin',
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -35]
+    });
+
+    // Markers
+    L.marker([45.6495, 13.7768], {icon: goldIcon}).addTo(map)
+        .bindPopup('<b style="font-family:serif;">Autorimessa Via dell\'Agro</b><br>Nuova Costruzione');
+    
+    L.marker([45.6550, 13.7650], {icon: goldIcon}).addTo(map)
+        .bindPopup('<b style="font-family:serif;">Residenza Le Vele</b><br>In Corso');
+
+    L.marker([45.6450, 13.7800], {icon: goldIcon}).addTo(map)
+        .bindPopup('<b style="font-family:serif;">Palazzo Hapsburg</b><br>Restauro');
+
+</script>
+
+</body>
+</html>

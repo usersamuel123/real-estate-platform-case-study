@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi Siamo | Tirabora Immobiliare</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tirabora: {
+              red: '#A82B2B',
+              dark: '#2D2D2D',
+              gray: '#6B7280',
+              light: '#F9FAFB'
+            }
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          boxShadow: {
+            soft: '0 14px 60px rgba(17, 24, 39, 0.10)',
+            card: '0 18px 50px rgba(17, 24, 39, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { scroll-behavior: smooth; }
+    .ring-soft { box-shadow: 0 0 0 1px rgba(17,24,39,0.06); }
+    .hover-lift { transition: transform .35s ease, box-shadow .35s ease; }
+    .hover-lift:hover { transform: translateY(-6px); box-shadow: 0 22px 60px rgba(17,24,39,0.16); }
+    .hero-grid {
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(168,43,43,.08), transparent 50%),
+        radial-gradient(circle at 80% 10%, rgba(168,43,43,.06), transparent 55%),
+        linear-gradient(to bottom, #ffffff, #F9FAFB);
+    }
+    .btn-primary { transition: transform .2s ease, background .2s ease; }
+    .btn-primary:active { transform: translateY(1px); }
+    .focus-soft:focus { outline: none; box-shadow: 0 0 0 4px rgba(168,43,43,0.14); border-color: #A82B2B; }
+  </style>
+</head>
+
+<body class="bg-white text-tirabora-dark">
+  <!-- NAV -->
+  <nav class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-tirabora-red rounded-xl flex items-center justify-center shadow-soft">
+          <i class="fas fa-home text-white text-xl"></i>
+        </div>
+        <div>
+          <div class="text-xl font-extrabold leading-none">Tirabora Immobiliare</div>
+          <div class="text-xs text-tirabora-gray">Trieste • dal 1993</div>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="vendita.html" class="text-tirabora-dark hover:text-tirabora-red font-medium transition">Vendita</a>
+        <a href="affitti.html" class="text-tirabora-dark hover:text-tirabora-red font-medium transition">Affitti</a>
+        <a href="vendi-casa.html" class="text-tirabora-dark hover:text-tirabora-red font-medium transition">Vendi Casa</a>
+        <a href="chi-siamo.html" class="text-tirabora-red font-semibold">Chi Siamo</a>
+        <a href="contatti.html" class="bg-tirabora-red text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-red-700 transition btn-primary shadow-soft">
+          Contattaci
+        </a>
+      </div>
+
+      <a href="#" data-portfolio-contact="disabled" class="hidden md:flex items-center gap-2 text-tirabora-red font-extrabold">
+        <i class="fas fa-phone"></i><span>040 634112</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="pt-28 lg:pt-32 hero-grid">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-14 lg:py-16">
+      <div class="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">
+        <div class="max-w-2xl">
+          <p class="text-sm uppercase tracking-[0.2em] text-tirabora-gray">Tirabora Immobiliare</p>
+          <h1 class="text-4xl lg:text-6xl font-extrabold tracking-tight mt-2">
+            Un team vicino alle persone.
+          </h1>
+          <p class="text-lg lg:text-xl text-tirabora-gray mt-4 leading-relaxed">
+            Assistenza completa per acquisto, vendita e locazioni con un approccio chiaro, serio e concreto.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="contatti.html" class="inline-flex items-center justify-center gap-2 bg-tirabora-red text-white px-6 py-3 rounded-xl font-bold shadow-soft hover:bg-red-700 transition btn-primary">
+              <i class="fas fa-message"></i>Parla con noi
+            </a>
+            <a href="#servizi" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold border border-gray-200 hover:border-tirabora-red hover:text-tirabora-red transition">
+              <i class="fas fa-arrow-down"></i>Scopri i servizi
+            </a>
+          </div>
+        </div>
+
+        <!-- Side card -->
+        <div class="w-full lg:w-[420px] bg-white rounded-2xl p-6 shadow-card ring-soft">
+          <div class="flex items-center justify-between">
+            <div class="font-extrabold text-lg">Sede</div>
+            <span class="text-xs px-3 py-1 rounded-full bg-tirabora-light text-tirabora-gray ring-soft">Trieste</span>
+          </div>
+          <div class="mt-4 space-y-3 text-sm text-tirabora-gray">
+            <div class="flex items-start gap-3">
+              <i class="fas fa-location-dot text-tirabora-red mt-0.5"></i>
+              <div><span class="font-semibold text-tirabora-dark">Corso Italia 24</span><br/>34122, Trieste</div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i class="fas fa-clock text-tirabora-red mt-0.5"></i>
+              <div>Lun–Ven: 09:00–13:00 / 14:00–19:00</div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i class="fas fa-phone text-tirabora-red mt-0.5"></i>
+              <div><a class="font-semibold text-tirabora-dark hover:text-tirabora-red transition" href="#" data-portfolio-contact="disabled">040 634112</a></div>
+            </div>
+          </div>
+          <a href="contatti.html" class="mt-6 inline-flex w-full items-center justify-center gap-2 border border-gray-200 hover:border-tirabora-red hover:text-tirabora-red rounded-xl py-3 font-semibold transition">
+            <i class="fas fa-calendar-check"></i>Prenota un incontro
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="bg-white">
+    <!-- Mission -->
+    <section class="max-w-7xl mx-auto px-6 lg:px-12 py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2">
+          <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight">Chi siamo</h2>
+          <p class="mt-4 text-tirabora-gray leading-relaxed">
+            Tirabora Immobiliare accompagna clienti e famiglie in uno dei passaggi più importanti: comprare o vendere casa.
+            L’obiettivo è offrire un servizio affidabile e completo, con professionisti del settore immobiliare, legale e finanziario.
+          </p>
+        </div>
+
+        <div class="bg-tirabora-light rounded-2xl p-6 ring-soft">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white ring-soft flex items-center justify-center">
+              <i class="fas fa-shield-halved text-tirabora-red"></i>
+            </div>
+            <div class="font-extrabold">Approccio</div>
+          </div>
+          <ul class="mt-4 text-sm text-tirabora-gray space-y-2">
+            <li>Trasparenza su tempi e documenti.</li>
+            <li>Valutazioni coerenti col mercato.</li>
+            <li>Supporto dal primo contatto al rogito.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="servizi" class="bg-tirabora-light">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 py-14">
+        <div class="flex items-end justify-between gap-6 flex-wrap">
+          <div>
+            <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight">Servizi</h2>
+            <p class="mt-3 text-tirabora-gray">Quello che facciamo, in modo semplice e concreto.</p>
+          </div>
+          <a href="contatti.html" class="inline-flex items-center gap-2 text-tirabora-red font-bold hover:underline">
+            Richiedi info <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 ring-soft hover-lift">
+            <div class="w-12 h-12 rounded-2xl bg-tirabora-light ring-soft flex items-center justify-center">
+              <i class="fas fa-scale-balanced text-tirabora-red text-lg"></i>
+            </div>
+            <h3 class="mt-4 text-xl font-extrabold">Perizie gratuite</h3>
+            <p class="mt-2 text-sm text-tirabora-gray leading-relaxed">
+              Un primo orientamento sul valore della zona e, se serve, una stima completa con serietà e riservatezza.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 ring-soft hover-lift">
+            <div class="w-12 h-12 rounded-2xl bg-tirabora-light ring-soft flex items-center justify-center">
+              <i class="fas fa-file-signature text-tirabora-red text-lg"></i>
+            </div>
+            <h3 class="mt-4 text-xl font-extrabold">Gestione affitti</h3>
+            <p class="mt-2 text-sm text-tirabora-gray leading-relaxed">
+              Contratti, aggiornamenti, adempimenti e gestione ordinata: meno stress, più chiarezza.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 ring-soft hover-lift">
+            <div class="w-12 h-12 rounded-2xl bg-tirabora-light ring-soft flex items-center justify-center">
+              <i class="fas fa-compass-drafting text-tirabora-red text-lg"></i>
+            </div>
+            <h3 class="mt-4 text-xl font-extrabold">Consulenza tecnica</h3>
+            <p class="mt-2 text-sm text-tirabora-gray leading-relaxed">
+              Supporto di tecnici e agenti per pratiche, dubbi e valutazioni: un unico punto di riferimento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team (placeholder bello) -->
+    <section class="max-w-7xl mx-auto px-6 lg:px-12 py-14">
+      <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight">Il team</h2>
+      <p class="mt-3 text-tirabora-gray">Volti, competenze e presenza sul territorio. (Qui poi metti nomi/foto reali.)</p>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl ring-soft overflow-hidden hover-lift">
+          <div class="h-36 bg-gradient-to-br from-tirabora-light to-white"></div>
+          <div class="p-6 -mt-10">
+            <div class="w-16 h-16 rounded-2xl bg-white ring-soft flex items-center justify-center shadow-soft">
+              <i class="fas fa-user text-tirabora-red text-xl"></i>
+            </div>
+            <div class="mt-4 font-extrabold">Agente Immobiliare</div>
+            <div class="text-sm text-tirabora-gray">Vendita • Valutazioni</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl ring-soft overflow-hidden hover-lift">
+          <div class="h-36 bg-gradient-to-br from-tirabora-light to-white"></div>
+          <div class="p-6 -mt-10">
+            <div class="w-16 h-16 rounded-2xl bg-white ring-soft flex items-center justify-center shadow-soft">
+              <i class="fas fa-user text-tirabora-red text-xl"></i>
+            </div>
+            <div class="mt-4 font-extrabold">Consulente Affitti</div>
+            <div class="text-sm text-tirabora-gray">Locazioni • Contratti</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl ring-soft overflow-hidden hover-lift">
+          <div class="h-36 bg-gradient-to-br from-tirabora-light to-white"></div>
+          <div class="p-6 -mt-10">
+            <div class="w-16 h-16 rounded-2xl bg-white ring-soft flex items-center justify-center shadow-soft">
+              <i class="fas fa-user text-tirabora-red text-xl"></i>
+            </div>
+            <div class="mt-4 font-extrabold">Back Office</div>
+            <div class="text-sm text-tirabora-gray">Documenti • Supporto</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl ring-soft overflow-hidden hover-lift">
+          <div class="h-36 bg-gradient-to-br from-tirabora-light to-white"></div>
+          <div class="p-6 -mt-10">
+            <div class="w-16 h-16 rounded-2xl bg-white ring-soft flex items-center justify-center shadow-soft">
+              <i class="fas fa-user text-tirabora-red text-xl"></i>
+            </div>
+            <div class="mt-4 font-extrabold">Consulente Tecnico</div>
+            <div class="text-sm text-tirabora-gray">Pratiche • Verifiche</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-7xl mx-auto px-6 lg:px-12 pb-16">
+      <div class="bg-tirabora-red rounded-3xl p-8 lg:p-10 text-white shadow-card">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div>
+            <h3 class="text-2xl lg:text-3xl font-extrabold">Parliamo della tua casa.</h3>
+            <p class="mt-2 text-white/85">Scrivi, chiama o passa in sede: ti diamo una direzione chiara fin dal primo contatto.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="#" data-portfolio-contact="disabled" class="inline-flex items-center justify-center gap-2 bg-white text-tirabora-red px-6 py-3 rounded-xl font-extrabold hover:bg-white/90 transition">
+              <i class="fas fa-phone"></i>Chiama ora
+            </a>
+            <a href="contatti.html" class="inline-flex items-center justify-center gap-2 border border-white/40 px-6 py-3 rounded-xl font-semibold hover:bg-white/10 transition">
+              <i class="fas fa-envelope"></i>Contatti
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-tirabora-dark text-white mt-10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <div class="text-2xl font-extrabold">Tirabora Immobiliare</div>
+          <p class="text-white/70 mt-2">Trieste • Servizi immobiliari dal 1993</p>
+        </div>
+        <div>
+          <div class="font-bold mb-3">Contatti</div>
+          <div class="text-white/70 text-sm space-y-2">
+            <div>Corso Italia 24, Trieste</div>
+            <div><a class="hover:text-white" href="#" data-portfolio-contact="disabled">040 634112</a></div>
+            <div><a class="hover:text-white" href="#" data-portfolio-contact="disabled">info@tirabora.it</a></div>
+          </div>
+        </div>
+        <div>
+          <div class="font-bold mb-3">Orari</div>
+          <div class="text-white/70 text-sm space-y-2">
+            <div>Lun–Ven: 09:00–13:00 / 14:00–19:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 mt-10 pt-6 text-center text-white/50 text-sm">
+        © 2026 Tirabora Immobiliare
+      </div>
+    </div>
+  </footer>
+<script>document.addEventListener("click",function(event){var item=event.target.closest("[data-portfolio-contact]");if(item){event.preventDefault();event.stopImmediatePropagation();alert("Demo portfolio: i contatti reali sono disattivati.");}},true);</script></body>
+</html>

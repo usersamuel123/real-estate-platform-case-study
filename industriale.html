@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Tirabora Industry | Portale B2B</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { brand: { dark: '#0f172a', primary: '#2563eb', light: '#f1f5f9' } },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['Roboto Mono', 'monospace'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .scroller::-webkit-scrollbar { width: 6px; }
+        .scroller::-webkit-scrollbar-track { background: #f1f1f1; }
+        .scroller::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        html, body { height: 100%; overflow: hidden; }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800 font-sans flex flex-col h-screen">
+
+<!-- HEADER -->
+<header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-50 flex-shrink-0">
+    <div class="flex items-center gap-8">
+        <a href="index.html" class="flex items-center gap-2">
+            <div class="bg-brand-dark text-white w-8 h-8 rounded flex items-center justify-center font-bold text-lg"><i class="fas fa-industry"></i></div>
+            <div class="font-bold text-brand-dark tracking-tight text-lg">TIRABORA <span class="text-xs font-normal text-gray-500 uppercase ml-1">Industry</span></div>
+        </a>
+        <!-- Search bar finta per estetica -->
+        <div class="hidden md:flex items-center border border-gray-300 rounded overflow-hidden h-9 w-96">
+            <div class="bg-gray-50 px-3 text-gray-400 border-r border-gray-200"><i class="fas fa-search text-xs"></i></div>
+            <input type="text" id="searchInput" placeholder="Cerca rif, zona..." class="w-full px-3 text-sm outline-none h-full" onkeyup="applyFilters()">
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <a href="pubblica-immobile.html" class="bg-brand-primary text-white px-4 py-2 rounded text-xs font-bold uppercase hover:bg-blue-700 transition flex items-center gap-2">
+            <i class="fas fa-plus"></i> Pubblica Immobile
+        </a>
+    </div>
+</header>
+
+<!-- MAIN -->
+<div class="flex flex-1 overflow-hidden relative">
+
+    <!-- SIDEBAR FILTRI -->
+    <aside class="w-72 bg-white border-r border-gray-200 flex-shrink-0 overflow-y-auto scroller hidden lg:block p-5">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="font-bold text-sm uppercase text-gray-500 flex items-center gap-2"><i class="fas fa-filter"></i> Filtri</h3>
+            <button onclick="resetFilters()" class="text-xs text-blue-600 underline">Reset</button>
+        </div>
+        
+        <!-- Contratto -->
+        <div class="mb-6">
+            <label class="text-xs font-bold text-brand-dark block mb-2">Contratto</label>
+            <div class="flex gap-2">
+                <button id="btn-vendita" onclick="toggleContract('vendita')" class="flex-1 py-2 border border-gray-200 text-gray-600 text-xs font-bold rounded text-center hover:bg-gray-50 transition">Vendita</button>
+                <button id="btn-affitto" onclick="toggleContract('affitto')" class="flex-1 py-2 border border-gray-200 text-gray-600 text-xs font-bold rounded text-center hover:bg-gray-50 transition">Affitto</button>
+            </div>
+            <input type="hidden" id="filterContract" value="">
+        </div>
+
+        <!-- Tipologia -->
+        <div class="mb-6">
+            <label class="text-xs font-bold text-brand-dark block mb-2">Tipologia</label>
+            <div class="space-y-2" id="typeCheckboxes">
+                <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer"><input type="checkbox" value="capannone" onchange="applyFilters()" class="accent-brand-primary"> Capannoni / Logistica</label>
+                <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer"><input type="checkbox" value="ufficio" onchange="applyFilters()" class="accent-brand-primary"> Uffici / Direzionale</label>
+                <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer"><input type="checkbox" value="retail" onchange="applyFilters()" class="accent-brand-primary"> Negozi / Retail</label>
+                <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer"><input type="checkbox" value="terreno" onchange="applyFilters()" class="accent-brand-primary"> Terreni</label>
+            </div>
+        </div>
+
+        <!-- Superficie -->
+        <div class="mb-6">
+            <label class="text-xs font-bold text-brand-dark block mb-2">Superficie (mq)</label>
+            <div class="flex items-center gap-2 text-sm">
+                <input type="number" id="minMq" onkeyup="applyFilters()" placeholder="Min" class="w-full border border-gray-300 rounded p-2 text-xs">
+                <span>-</span>
+                <input type="number" id="maxMq" onkeyup="applyFilters()" placeholder="Max" class="w-full border border-gray-300 rounded p-2 text-xs">
+            </div>
+        </div>
+    </aside>
+
+    <!-- LISTA RISULTATI -->
+    <main class="flex-1 flex flex-col min-w-0 bg-gray-50">
+        <div class="h-12 border-b border-gray-200 bg-white flex items-center justify-between px-6 flex-shrink-0">
+            <div class="text-sm text-gray-500"><span id="resultCount" class="font-bold text-black">0</span> Immobili trovati</div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto scroller p-6">
+            <div id="resultsGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <!-- LE CARD VENGONO GENERATE QUI VIA JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- MAPPA -->
+    <aside class="w-[40%] bg-gray-200 border-l border-gray-200 flex-shrink-0 hidden lg:block relative">
+        <div id="map" class="h-full w-full z-0"></div>
+    </aside>
+</div>
+
+<script>
+    // --- DATABASE IMMOBILI (Simulato) ---
+    const properties = [
+        {
+            id: "IND-402", title: "Hub Logistico Zona Ind.le", type: "capannone", contract: "vendita", price: 1200000, mq: 2500, zone: "Zona Industriale",
+            img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800", lat: 45.615, lng: 13.82,
+            desc: "Capannone indipendente con 4 ribalte idrauliche.", badge: "Nuovo"
+        },
+        {
+            id: "UFF-108", title: "Uffici Direzionali Centro", type: "ufficio", contract: "affitto", price: 3500, mq: 450, zone: "Centro Storico",
+            img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800", lat: 45.650, lng: 13.77,
+            desc: "Piano intero palazzo storico ristrutturato, cablato."
+        },
+        {
+            id: "RET-005", title: "Laboratorio Artigianale", type: "capannone", contract: "affitto", price: 850, mq: 120, zone: "Muggia",
+            img: "https://images.unsplash.com/photo-1565514020176-db792f4b669e?w=800", lat: 45.600, lng: 13.75,
+            desc: "Accesso furgonabile, ideale per artigiani."
+        },
+        {
+            id: "RET-022", title: "Negozio Alta Visibilità", type: "retail", contract: "affitto", price: 1200, mq: 80, zone: "Via Roma",
+            img: "https://images.unsplash.com/photo-1556740758-90de2742e1e2?w=800", lat: 45.652, lng: 13.775,
+            desc: "Tre vetrine fronte strada, ottime condizioni.", badge: "Occasione"
+        },
+        {
+            id: "GRN-001", title: "Terreno Edificabile", type: "terreno", contract: "vendita", price: 450000, mq: 5000, zone: "Fernetti",
+            img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800", lat: 45.680, lng: 13.83,
+            desc: "Destinazione industriale D1, accesso TIR."
+        },
+        {
+            id: "IND-405", title: "Magazzino Frigorifero", type: "capannone", contract: "affitto", price: 5000, mq: 1000, zone: "Porto",
+            img: "https://images.unsplash.com/photo-1590649880765-91b1956b8276?w=800", lat: 45.630, lng: 13.76,
+            desc: "Celle frigo positive e negative, banchina carico."
+        }
+    ];
+
+    // --- LOGICA FILTRI ---
+    let map, markers = [];
+
+    function initMap() {
+        map = L.map('map', {zoomControl: false}).setView([45.63, 13.80], 12);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png').addTo(map);
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+    }
+
+    function toggleContract(type) {
+        const input = document.getElementById('filterContract');
+        const btnV = document.getElementById('btn-vendita');
+        const btnA = document.getElementById('btn-affitto');
+
+        if (input.value === type) {
+            input.value = ""; // Deselect
+            btnV.classList.remove('bg-blue-50', 'border-blue-600', 'text-blue-700');
+            btnA.classList.remove('bg-blue-50', 'border-blue-600', 'text-blue-700');
+        } else {
+            input.value = type;
+            if(type === 'vendita') {
+                btnV.classList.add('bg-blue-50', 'border-blue-600', 'text-blue-700');
+                btnA.classList.remove('bg-blue-50', 'border-blue-600', 'text-blue-700');
+            } else {
+                btnA.classList.add('bg-blue-50', 'border-blue-600', 'text-blue-700');
+                btnV.classList.remove('bg-blue-50', 'border-blue-600', 'text-blue-700');
+            }
+        }
+        applyFilters();
+    }
+
+    function renderProperties(list) {
+        const grid = document.getElementById('resultsGrid');
+        grid.innerHTML = "";
+        
+        // Pulisci mappa
+        markers.forEach(m => map.removeLayer(m));
+        markers = [];
+
+        document.getElementById('resultCount').innerText = list.length;
+
+        list.forEach(p => {
+            // HTML CARD
+            const card = document.createElement('div');
+            card.className = "bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition group cursor-pointer flex flex-col";
+            card.onclick = () => window.location.href = `dettaglio-industriale.html?id=${p.id}`;
+            
+            const badge = p.badge ? `<div class="absolute top-3 left-3 bg-brand-primary text-white text-[10px] font-bold px-2 py-1 rounded uppercase">${p.badge}</div>` : '';
+            const priceLabel = p.contract === 'affitto' ? '€ ' + p.price + '/mese' : '€ ' + (p.price/1000000).toFixed(1) + 'M';
+            const priceColor = p.contract === 'affitto' ? 'text-gray-900' : 'text-brand-primary';
+
+            card.innerHTML = `
+                <div class="h-48 relative overflow-hidden">
+                    <img src="${p.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    ${badge}
+                    <div class="absolute bottom-3 left-3 bg-black/70 text-white text-[10px] font-mono px-2 py-1 rounded">Rif: ${p.id}</div>
+                </div>
+                <div class="p-4 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-lg text-brand-dark leading-tight group-hover:text-blue-600">${p.title}</h3>
+                        <div class="text-right">
+                            <div class="font-bold text-lg ${priceColor}">${priceLabel}</div>
+                            <div class="text-[10px] text-gray-400 uppercase">${p.contract}</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 line-clamp-2">${p.desc}</p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex justify-between text-xs font-mono text-gray-600">
+                        <span><i class="fas fa-ruler-combined mr-1"></i> ${p.mq} mq</span>
+                        <span><i class="fas fa-map-marker-alt mr-1"></i> ${p.zone}</span>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+
+            // MAP MARKER
+            var blueIcon = L.divIcon({
+                className: 'custom-pin',
+                html: `<div style="background-color:#2563eb; width:24px; height:24px; border-radius:50%; border:3px solid white; box-shadow:0 3px 8px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; color:white; font-size:10px;"><i class="fas fa-industry"></i></div>`,
+                iconSize: [24, 24], iconAnchor: [12, 12]
+            });
+            const m = L.marker([p.lat, p.lng], {icon: blueIcon}).addTo(map).bindPopup(`<b>${p.title}</b><br>${priceLabel}`);
+            markers.push(m);
+        });
+    }
+
+    function applyFilters() {
+        const contract = document.getElementById('filterContract').value;
+        const minMq = document.getElementById('minMq').value;
+        const maxMq = document.getElementById('maxMq').value;
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        
+        // Checkboxes Types
+        const checkedTypes = Array.from(document.querySelectorAll('#typeCheckboxes input:checked')).map(cb => cb.value);
+
+        const filtered = properties.filter(p => {
+            if (contract && p.contract !== contract) return false;
+            if (minMq && p.mq < minMq) return false;
+            if (maxMq && p.mq > maxMq) return false;
+            if (checkedTypes.length > 0 && !checkedTypes.includes(p.type)) return false;
+            if (search && !p.title.toLowerCase().includes(search) && !p.id.toLowerCase().includes(search) && !p.zone.toLowerCase().includes(search)) return false;
+            return true;
+        });
+
+        renderProperties(filtered);
+    }
+
+    function resetFilters() {
+        document.getElementById('filterContract').value = "";
+        document.getElementById('btn-vendita').classList.remove('bg-blue-50', 'border-blue-600', 'text-blue-700');
+        document.getElementById('btn-affitto').classList.remove('bg-blue-50', 'border-blue-600', 'text-blue-700');
+        document.getElementById('minMq').value = "";
+        document.getElementById('maxMq').value = "";
+        document.getElementById('searchInput').value = "";
+        document.querySelectorAll('#typeCheckboxes input').forEach(cb => cb.checked = false);
+        applyFilters();
+    }
+
+    // Init
+    window.onload = function() {
+        initMap();
+        renderProperties(properties);
+    };
+</script>
+
+</body>
+</html>

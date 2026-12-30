@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tirabora Journal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <script>tailwind.config = { theme: { extend: { colors: { tirabora: { red: '#A82B2B', dark: '#1a1a1a' } }, fontFamily: { serif: ['Playfair Display', 'serif'], sans: ['Inter', 'sans-serif'] } } } }</script>
+</head>
+<body class="bg-[#fcfbf9] text-tirabora-dark">
+
+<nav class="border-b border-gray-200 py-6 px-6 flex justify-between items-center bg-white">
+    <a href="index.html" class="font-sans font-bold text-sm tracking-widest uppercase hover:text-tirabora-red">← Home</a>
+    <div class="font-serif font-bold text-2xl tracking-tighter">Tirabora <span class="text-tirabora-red italic">Journal</span></div>
+    <div class="w-10"></div>
+</nav>
+
+<article class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div class="order-2 lg:order-1">
+        <span class="text-xs font-bold text-tirabora-red uppercase tracking-widest mb-4 block">Market Trends</span>
+        <h1 class="font-serif text-5xl lg:text-6xl leading-tight mb-6">Il mercato immobiliare di Trieste nel 2026: previsioni e opportunità.</h1>
+        <p class="font-sans text-gray-500 text-lg leading-relaxed mb-8">Trieste continua ad attrarre investitori internazionali. L'area del Porto Vecchio sta ridefinendo il concetto di lusso urbano...</p>
+        <a href="#" class="inline-block border-b-2 border-tirabora-dark pb-1 font-bold hover:text-tirabora-red hover:border-tirabora-red transition">Leggi l'articolo completo</a>
+    </div>
+    <div class="order-1 lg:order-2 h-[500px] overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?w=1200" class="w-full h-full object-cover hover:scale-105 transition duration-1000"></div>
+</article>
+
+<div class="max-w-7xl mx-auto px-6 py-12 border-t border-gray-200">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="group cursor-pointer">
+            <div class="h-64 overflow-hidden mb-6 rounded-lg"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div>
+            <span class="text-xs text-gray-400 font-bold uppercase">Design & Architettura</span><h3 class="font-serif text-2xl mt-2 group-hover:text-tirabora-red transition">Ristrutturare un attico in centro: i consigli dell'architetto.</h3>
+        </div>
+        <div class="group cursor-pointer">
+            <div class="h-64 overflow-hidden mb-6 rounded-lg"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div>
+            <span class="text-xs text-gray-400 font-bold uppercase">Investimenti</span><h3 class="font-serif text-2xl mt-2 group-hover:text-tirabora-red transition">Perché comprare casa a Barcola è l'investimento del decennio.</h3>
+        </div>
+        <div class="group cursor-pointer">
+            <div class="h-64 overflow-hidden mb-6 rounded-lg"><img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef230?w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div>
+            <span class="text-xs text-gray-400 font-bold uppercase">Lifestyle</span><h3 class="font-serif text-2xl mt-2 group-hover:text-tirabora-red transition">I 5 quartieri più richiesti dalle giovani coppie.</h3>
+        </div>
+    </div>
+</div>
+</body>
+</html>

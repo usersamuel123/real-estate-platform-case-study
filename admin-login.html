@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Tirabora Admin | Accesso</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { brand: { dark: '#0f172a', primary: '#2563eb' } },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen p-4"><div style="background:#dbeafe;color:#1e3a8a;font:600 12px Arial,sans-serif;padding:7px;text-align:center;position:absolute;top:0;left:0;right:0;z-index:100">DEMO PORTFOLIO · nessuna credenziale deve essere inserita</div>
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md border border-slate-200">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-dark text-white text-2xl font-bold mb-4 shadow-lg">
+                TB
+            </div>
+            <h1 class="text-2xl font-bold text-slate-800">Tirabora Admin</h1>
+            <p class="text-slate-500 text-sm mt-2">Accedi al pannello di controllo unificato.</p>
+        </div>
+        <form onsubmit="handleLogin(event)" class="space-y-6">
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase mb-2">Email Aziendale</label>
+                <div class="relative">
+                    <i class="fas fa-envelope absolute left-3 top-3.5 text-slate-400"></i>
+                    <input type="email" id="email" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition" readonly autocomplete="off" placeholder="Solo demo" >
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase mb-2">Password</label>
+                <div class="relative">
+                    <i class="fas fa-lock absolute left-3 top-3.5 text-slate-400"></i>
+                    <input type="password" id="password" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition" readonly autocomplete="off" placeholder="Solo demo" >
+                </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+                <label class="flex items-center gap-2 text-slate-600 cursor-pointer">
+                    <input type="checkbox" class="rounded border-slate-300 text-brand-primary focus:ring-brand-primary">
+                    Ricordami
+                </label>
+                <a href="#" class="text-brand-primary font-bold hover:underline">Password dimenticata?</a>
+            </div>
+            <button type="submit" class="w-full bg-brand-dark text-white font-bold py-3 rounded-lg hover:bg-black transition shadow-lg transform active:scale-95">
+                Accedi alla Dashboard
+            </button>
+        </form>
+        <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+            <p class="text-xs text-slate-400">Sistema protetto. Accesso consentito solo al personale autorizzato.</p>
+        </div>
+    </div>
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-2"></i> Accesso in corso...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+            setTimeout(() => {
+                window.location.href = 'admin-dashboard.html';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

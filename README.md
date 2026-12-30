@@ -1,116 +1,62 @@
-# Real estate platform
+# Tirabora — Real estate platform
 
-**02 / Product design · multi-page web prototype**
+**Selected work · UI/UX and frontend development**
 
-> A property-discovery experience, a visual configuration concept and an administrative workspace, explored as one coherent digital product.
+This repository contains the original Tirabora multi-page frontend prototype by Samuele Giovanni Lana, from the project titled **Tirabora** (not the separate Tirabora Immobiliare project). The public website uses the original page structure, visual layouts, styling, text and public-facing media references. It is not a recreated design or a substitute mockup.
 
-**Author:** Samuele Giovanni Lana  
-**Scope:** UI/UX design, frontend implementation and interaction prototyping  
-**Project stage:** Prototype · not an independently verified production deployment  
-**Public materials:** Anonymized documentation and original illustrative reconstructions
+> The public frontend is a portfolio demonstration, not a live real estate service. Forms, contact actions and private/admin workflows are restricted to safe demonstration behavior. No production service is connected.
 
-## 01 / The public experience
+## Project scope
 
-![Anonymized illustrative reconstruction of a property-discovery website](assets/property-discovery.svg)
+Tirabora explores a broad real estate product surface: sales and rentals, construction projects, industrial properties, short stays, a premium collection, detailed property views, valuation and enquiry journeys, services, and team information. A visual configuration concept and an administrative prototype extend the design beyond the marketing website.
 
-*Illustrative reconstruction for this portfolio, not an original screenshot. The fictional brand, property names and architectural vector artwork are newly created; they do not represent the original client or real listings.*
+The reviewed original project root contained **27 HTML pages**. All 27 audited HTML pages are included here. The original source was inspected in a read-only workflow.
 
-The central design challenge is to balance the atmosphere of an editorial real estate brand with a practical property search. Strong typography and imagery create the first impression; navigation and filters give users a clear route to a smaller, relevant set of properties.
+## Explore the original frontend
 
-### Discovery journey
+- [Home / index](index.html)
+- [Properties for sale](vendita.html)
+- [Rentals](affitti.html)
+- [Construction projects](cantieri.html)
+- [Luxury collection](luxury.html)
+- [Industrial property](industriale.html)
+- [Short stays](short-rent.html)
+- [Property configuration](configuratore.html)
+- [Services](servizi.html)
+- [About and team](chi-siamo.html)
+- [Administrative prototype](admin-login.html) — demonstration only, no real credentials
 
-| Moment | Interface objective | Design rationale |
-| --- | --- | --- |
-| Arrival | Establish the character of the brand and guide the first action. | A prominent hero and concise navigation separate discovery from marketing copy. |
-| Browse | Narrow properties by relevant criteria. | A structured filter interface and property-grid layout encourage scanning and comparison. |
-| Evaluate | Move from a listing to its detail view. | A separate detail screen accommodates richer information without overcrowding the listing page. |
-| Enquire | Progress to a contact or enquiry path. | A distinct conversion route keeps the browsing experience separate from form completion. |
+The complete frontend is navigable through its original relative links, including property-detail pages.
 
-The reviewed prototype includes dedicated sales, rental, development, industrial, short-stay and premium property experiences. There are also separate pages for valuation, property publication, services and contact. **Twenty-seven HTML screens** were identified at the root of the original project.
+## Design and engineering
 
-### Visual language
-
-- **Editorial hierarchy:** Display serif type paired with a neutral sans-serif interface, a restrained navigation treatment and prominent image-led compositions.
-- **Distinct experiences:** The premium-property section uses a dark, warm-accented editorial treatment rather than simply repeating the general property listing.
-- **Functional contrast:** Filters, cards and clear sections make the property list more scannable than an image-led landing page alone.
-- **Responsive structure:** The HTML uses breakpoint-dependent grid and layout classes. Device-specific rendering and accessibility have not been independently tested.
-
-## 02 / Configuration and management
-
-![Anonymized illustrative reconstructions of the configuration and management concepts](assets/configuration-and-admin.svg)
-
-*Original explanatory illustrations, not screenshots of the project. All figures, reference labels, interior imagery and records are synthetic examples used to explain the interface concepts.*
-
-Two additional surfaces address different user needs.
-
-### Configuration prototype
-
-The configuration interface explores a visual preview alongside choices for styling and options. In this context, users need to compare a design direction quickly, understand the active selection and continue to a subsequent step.
-
-The source review identified separate style-selection and option-selection handlers. This demonstrates client-side interaction logic at a prototype level. It does **not** establish a 3D rendering engine, live product availability, pricing integration or persisted customer selections.
-
-### Administrative prototype
-
-The administration design shifts from editorial storytelling to dense, task-oriented information. The original interface includes a sidebar, dashboard and distinct views for property records, enquiries, content and users. The reviewed JavaScript includes navigation/view-switching behavior.
-
-The operational illustration deliberately uses a different, neutral workspace style and fictional records: the purpose of this surface is orientation and task completion, rather than selling the brand. No real business figures or customer data appear here.
-
-## 03 / Information architecture
-
-```mermaid
-flowchart TD
-    A[Public website] --> B[Property discovery]
-    B --> C[Listing detail]
-    C --> D[Enquiry and contact]
-    A --> E[Configuration concept]
-    A --> F[Private collection concept]
-    A --> G[Service and valuation pages]
-    H[Administrative prototype] --> I[Overview]
-    H --> J[Properties and content]
-    H --> K[Enquiries and users]
-```
-
-The public, configuration and management areas have distinct purposes. A common pattern of hierarchical navigation and reusable layout conventions keeps each experience understandable without forcing the same density or visual treatment on every screen.
-
-## 04 / Engineering approach
-
-| Layer | Evidence from the reviewed prototype |
+| Area | Work explored |
 | --- | --- |
-| Page structure | Multiple HTML pages with explicit navigation and dedicated listing/detail screens. |
-| Styling | CSS and Tailwind utility classes, with separate visual configurations for general, premium and administrative experiences. |
-| Interaction | JavaScript menu behavior, property-list rendering/search, configuration selections and administrative view switching. |
-| Administration | Dashboard and login interface prototypes; no verified production authentication or role-based access enforcement. |
-| Data | Prototype interface logic only; no original payloads, database exports, live API access or deployment secrets are disclosed. |
+| Public UX | Image-led landing experience, editorial typography, dedicated property sections, listing layouts and relative navigation. |
+| Discovery | Separate listing experiences and detail pages; client-side rendering and original search/filter interactions. |
+| Premium experience | A distinct dark, warm-accented visual direction for luxury properties. |
+| Configuration | Client-side options and style-selection interactions in the configuration interface. |
+| Operations | Dashboard, listing and administrative view-switching prototypes. |
+| Frontend | HTML, CSS, Tailwind utility styles, JavaScript and original third-party library references. |
 
-This multi-page architecture allows a wide product surface to be explored without claiming the complexity of a deployed marketplace. The trade-off is that production maintainability would benefit from shared components, normalized domain data, clear state boundaries and tested navigation.
+The original HTML contains breakpoint-dependent layouts and interactive JavaScript. No independently verified production deployment, authentication, payment, real inventory synchronization, business metrics or live submissions are claimed.
 
-### Production-readiness priorities
+## Publication safeguards
 
-If developing the prototype further, the sensible next steps would be:
+- Only the audited HTML files required for the frontend were included. The separate PDF/document folder, original local project metadata and unrelated files are excluded.
+- Existing publicly referenced image URLs and external styling/library references were retained as in the original frontend; the media was not downloaded or copied into this repository. Their availability and licensing remain dependent on their providers.
+- Real contact links have been neutralized to avoid directing portfolio visitors to genuine phone, email or WhatsApp contacts.
+- Forms prevent transmission; login inputs are read-only and the admin entry route is demonstration-only.
+- Administrative identifiers, record headings, prices and chart data were replaced with safe example values; public-facing designs remain intact.
+- No backend, database, private documents, API tokens, passwords or real credential handling was published.
+- The HTML references and inline JavaScript were checked for missing local page paths and syntax errors; a full running browser test of every page and external media URL has not been performed.
 
-1. Move recurring navigation, listing cards, filters and forms into a reusable component system.
-2. Connect listings and enquiries to an authorized data layer with input validation and robust failure states.
-3. Enforce server-side authentication and role-based permissions for administration.
-4. Test navigation, keyboard accessibility, focus states, contrast and mobile layouts against representative scenarios.
-5. Define measurable user flows before evaluating conversion, performance or adoption.
+## More selected work
 
-These are prospective engineering priorities, not claims of work already completed.
-
-## 05 / Confidentiality and evidence
-
-This is a deliberately public-safe portfolio case study. The source project was inspected locally in a read-only workflow to identify structure, styling conventions and feature areas. The visual assets in this repository were created separately as explanatory reconstructions and are **not** the original UI, original photography or an executable copy of the project.
-
-- No original source files, exact brand identity, property inventory, personal information, contracts, photos or credentials are published.
-- No live data, API endpoints, business metrics or production deployment are claimed.
-- The prototype's original interaction behavior was identified from source, not validated through a running build.
-- The diagrams and SVGs are self-contained portfolio illustrations with synthetic examples.
-
-## Selected work
+[Portfolio index](PORTFOLIO.md)
 
 - [Photography portfolio](https://github.com/usersamuel123/photography-portfolio-case-study)
 - [Real estate platform](https://github.com/usersamuel123/real-estate-platform-case-study)
 - [Luxury property design](https://github.com/usersamuel123/luxury-property-design-case-study)
 - [Salon appointment system](https://github.com/usersamuel123/salon-booking-case-study)
 - [CRM workspace](https://github.com/usersamuel123/crm-workspace-case-study)
-
-[View the complete selected-work portfolio →](https://github.com/usersamuel123/real-estate-platform-case-study/blob/main/PORTFOLIO.md)

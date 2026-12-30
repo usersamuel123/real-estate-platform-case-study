@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Esperienze Uniche | Tirabora Trieste</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { cyan: { 900: '#164e63' } },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-gray-900 font-sans selection:bg-cyan-900 selection:text-white">
+
+<!-- NAV TRASPARENTE -->
+<nav class="fixed top-0 w-full z-50 px-6 lg:px-12 py-6 flex justify-between items-center bg-gradient-to-b from-black/50 to-transparent text-white">
+    <a href="short-rent.html" class="flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:text-gray-200 transition">
+        <i class="fas fa-arrow-left"></i> Torna agli alloggi
+    </a>
+    <div class="font-serif italic text-2xl">Trieste Experiences</div>
+    <div></div> <!-- Spacer -->
+</nav>
+
+<!-- HERO CINEMATOGRAFICA -->
+<header class="relative h-[70vh] w-full overflow-hidden flex items-end pb-20 px-6 lg:px-12">
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=2000" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/30"></div>
+    </div>
+    
+    <div class="relative z-10 text-white max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-[0.3em] mb-4 block text-cyan-200">Curated by Tirabora</span>
+        <h1 class="text-5xl lg:text-7xl font-serif mb-6 leading-none">Vivi Trieste come<br>un locale.</h1>
+        <p class="text-lg text-gray-200 font-light max-w-lg">
+            Non semplici tour, ma esperienze autentiche selezionate per i nostri ospiti. Dal caffè storico alla vela nel golfo.
+        </p>
+    </div>
+</header>
+
+<!-- CATEGORIE SCROLL -->
+<div class="py-12 border-b border-gray-200 sticky top-0 bg-stone-50/95 backdrop-blur z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 overflow-x-auto no-scrollbar flex gap-8 md:justify-center">
+        <button class="flex flex-col items-center gap-2 group min-w-[80px]">
+            <i class="fas fa-wine-glass text-2xl text-gray-400 group-hover:text-cyan-900 transition"></i>
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-500 group-hover:text-black">Food & Wine</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 group min-w-[80px]">
+            <i class="fas fa-sailboat text-2xl text-gray-400 group-hover:text-cyan-900 transition"></i>
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-500 group-hover:text-black">Mare</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 group min-w-[80px]">
+            <i class="fas fa-landmark text-2xl text-gray-400 group-hover:text-cyan-900 transition"></i>
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-500 group-hover:text-black">Cultura</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 group min-w-[80px]">
+            <i class="fas fa-hiking text-2xl text-gray-400 group-hover:text-cyan-900 transition"></i>
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-500 group-hover:text-black">Natura</span>
+        </button>
+    </div>
+</div>
+
+<!-- EXPERIENCE GRID -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- CARD 1 (Vela) -->
+        <div class="group relative aspect-[3/4] overflow-hidden rounded-sm cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1534008897995-27a23e859048?w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80"></div>
+            
+            <div class="absolute top-4 right-4 bg-white text-black px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full opacity-0 group-hover:opacity-100 transition transform translate-y-2 group-hover:translate-y-0">
+                da € 85 /pax
+            </div>
+            
+            <div class="absolute bottom-0 left-0 p-8 text-white transform transition duration-500 group-hover:-translate-y-2">
+                <div class="text-xs font-bold uppercase tracking-widest text-cyan-200 mb-2">Mare</div>
+                <h3 class="text-3xl font-serif mb-2 leading-tight">Aperitivo al Tramonto in Vela</h3>
+                <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition delay-100 h-0 group-hover:h-auto overflow-hidden">
+                    Naviga nel Golfo di Trieste con uno skipper esperto. Prosecco e prodotti locali inclusi.
+                </p>
+            </div>
+        </div>
+
+        <!-- CARD 2 (Caffè) -->
+        <div class="group relative aspect-[3/4] overflow-hidden rounded-sm cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80"></div>
+            
+            <div class="absolute top-4 right-4 bg-white text-black px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full opacity-0 group-hover:opacity-100 transition transform translate-y-2 group-hover:translate-y-0">
+                da € 35 /pax
+            </div>
+
+            <div class="absolute bottom-0 left-0 p-8 text-white transform transition duration-500 group-hover:-translate-y-2">
+                <div class="text-xs font-bold uppercase tracking-widest text-cyan-200 mb-2">Food & Culture</div>
+                <h3 class="text-3xl font-serif mb-2 leading-tight">Tour dei Caffè Storici</h3>
+                <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition delay-100 h-0 group-hover:h-auto overflow-hidden">
+                    Un viaggio nella capitale del caffè. Degustazione in 3 locali storici con guida letteraria.
+                </p>
+            </div>
+        </div>
+
+        <!-- CARD 3 (Carso) -->
+        <div class="group relative aspect-[3/4] overflow-hidden rounded-sm cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80"></div>
+            
+             <div class="absolute top-4 right-4 bg-white text-black px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full opacity-0 group-hover:opacity-100 transition transform translate-y-2 group-hover:translate-y-0">
+                da € 50 /pax
+            </div>
+
+            <div class="absolute bottom-0 left-0 p-8 text-white transform transition duration-500 group-hover:-translate-y-2">
+                <div class="text-xs font-bold uppercase tracking-widest text-cyan-200 mb-2">Natura</div>
+                <h3 class="text-3xl font-serif mb-2 leading-tight">Trekking & Osmiza</h3>
+                <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition delay-100 h-0 group-hover:h-auto overflow-hidden">
+                    Camminata panoramica sul ciglione carsico seguita da pranzo tipico in Osmiza.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>
