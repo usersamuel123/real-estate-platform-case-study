@@ -20,3 +20,38 @@ The projects were selected for their complementary strengths: visual design, pro
 The public repository materials do not include the original source code, client branding, photographs, customer or prospect data, authentication information or operational integrations. Illustrative visual reconstructions are newly prepared with fictional content and are explicitly marked as such; they are not original screenshots.
 
 **Profile:** [LinkedIn](https://www.linkedin.com/in/samuele-giovanni-lana-752699366/) · [GitHub](https://github.com/usersamuel123)
+
+## Visual collection
+
+Each preview is a newly produced, anonymized illustrative reconstruction, not an original screenshot. Open the full case study for the second visual, detailed rationale and technical scope.
+
+### 01 / Photography portfolio
+
+[![Photography portfolio — illustrative reconstruction](https://raw.githubusercontent.com/usersamuel123/photography-portfolio-case-study/main/docs/visuals/01-public-experience.svg)](https://github.com/usersamuel123/photography-portfolio-case-study)
+
+[Read the case study →](https://github.com/usersamuel123/photography-portfolio-case-study)
+
+### 02 / Real estate platform
+
+[![Real estate platform — illustrative reconstruction](assets/property-discovery.svg)](https://github.com/usersamuel123/real-estate-platform-case-study)
+
+[Read the case study →](https://github.com/usersamuel123/real-estate-platform-case-study)
+
+### 03 / Luxury property design
+
+[![Luxury property design — illustrative reconstruction](https://raw.githubusercontent.com/usersamuel123/luxury-property-design-case-study/main/assets/editorial-discovery.svg)](https://github.com/usersamuel123/luxury-property-design-case-study)
+
+[Read the case study →](https://github.com/usersamuel123/luxury-property-design-case-study)
+
+### 04 / Salon appointment system
+
+[![Salon appointment system — illustrative reconstruction](https://raw.githubusercontent.com/usersamuel123/salon-booking-case-study/main/assets/booking-preview.svg)](https://github.com/usersamuel123/salon-booking-case-study)
+
+[Read the case study →](https://github.com/usersamuel123/salon-booking-case-study)
+
+### 05 / CRM workspace
+
+[![CRM workspace — illustrative reconstruction](https://raw.githubusercontent.com/usersamuel123/crm-workspace-case-study/main/assets/overview-illustration.svg)](https://github.com/usersamuel123/crm-workspace-case-study)
+
+[Read the case study →](https://github.com/usersamuel123/crm-workspace-case-study)
+
