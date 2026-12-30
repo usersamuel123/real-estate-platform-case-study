@@ -12,6 +12,10 @@ Original frontends from my selected web projects, published as portfolio preview
 
 **[Open the live portfolio directory](https://usersamuel123.github.io/real-estate-platform-case-study/portfolio.html)**
 
+## Additional product MVP
+
+**[NERIVO](https://github.com/usersamuel123/nerivo)** — SaaS revenue automation MVP for real estate agencies, including a landing page, API demo-request architecture and Stripe/Brevo integration work. The separate public repository documents its scope and production setup; the five original frontend previews above are portfolio-only versions.
+
 ## Confidentiality and scope
 
 These are portfolio prototypes, not official operating websites or claims of production deployment. Source frontends are intentionally public with authorization. Private backends, credentials, actual records and confidential materials are not published; forms, payment flows and real customer contacts are disabled or simulated where applicable. Some original public image and font references are retained, so their availability depends on their original providers. The case studies document what the original interfaces contain and what is not operational in the preview.
