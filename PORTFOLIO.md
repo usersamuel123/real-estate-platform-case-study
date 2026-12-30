@@ -1,3 +1,5 @@
+![Selected work — Samuele Giovanni Lana](assets/collection-cover.svg)
+
 # Samuele Giovanni Lana
 ### Selected work · Design & software engineering
 
